@@ -97,7 +97,7 @@ The button has `id="pwa-install-button"` and `data-pwa-install` for easy targeti
 ## Publishing views
 
 ```bash
-ddev artisan vendor:publish --tag=pwa-views
+php artisan vendor:publish --tag=pwa-views
 ```
 
 Published to `resources/views/vendor/pwa/directives/`:

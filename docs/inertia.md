@@ -9,7 +9,7 @@ detected at runtime.
 ## Requirements
 
 ```bash
-ddev composer require inertiajs/inertia-laravel:^3.0
+composer require inertiajs/inertia-laravel:^3.0
 ```
 
 The package auto-detects Inertia and enables the adapter when `pwa.inertia.auto_detect` is `true`

@@ -206,19 +206,19 @@ Shortcuts must be configured inside `vite.config.js` (via `vite-plugin-pwa`'s
 
 ```bash
 # Inspect discovered shortcuts (current routes scan)
-ddev artisan pwa:shortcuts:list
+php artisan pwa:shortcuts:list
 
 # Inspect without cache
-ddev artisan pwa:shortcuts:list --no-cache
+php artisan pwa:shortcuts:list --no-cache
 
 # Pre-warm the shortcuts cache (run in deploy pipeline)
-ddev artisan pwa:shortcuts:cache
+php artisan pwa:shortcuts:cache
 
 # Flush the shortcuts cache
-ddev artisan pwa:shortcuts:clear
+php artisan pwa:shortcuts:clear
 
 # List all globally-registered icon sets (from config)
-ddev artisan pwa:icon-sets:list
+php artisan pwa:icon-sets:list
 ```
 
 ---
