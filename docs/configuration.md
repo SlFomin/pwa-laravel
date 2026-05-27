@@ -1,6 +1,6 @@
 # Configuration Reference
 
-All options are published to `config/pwa.php` after running `ddev artisan pwa:install`.
+All options are published to `config/pwa.php` after running `php artisan pwa:install`.
 
 ---
 

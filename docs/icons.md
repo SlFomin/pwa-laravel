@@ -19,7 +19,7 @@ to generate a complete icon set from a single source image.
 cp ~/my-logo.png resources/images/pwa-icon.png
 
 # Generate all sizes
-ddev artisan pwa:generate-icons
+php artisan pwa:generate-icons
 ```
 
 ---
@@ -78,10 +78,10 @@ Examples:
 
 ```bash
 # Validate a custom source without writing
-ddev artisan pwa:generate-icons /tmp/my-icon.png --dry-run
+php artisan pwa:generate-icons /tmp/my-icon.png --dry-run
 
 # Write to a custom directory
-ddev artisan pwa:generate-icons --output=/var/www/html/public/pwa-icons
+php artisan pwa:generate-icons --output=/var/www/html/public/pwa-icons
 ```
 
 ---

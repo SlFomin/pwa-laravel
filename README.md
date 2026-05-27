@@ -28,14 +28,16 @@ Full PWA integration for **Laravel 13 + Vite 7** with optional **Inertia.js v3**
 ## Installation
 
 ```bash
-ddev composer require slfomin/pwa-laravel
+composer require slfomin/pwa-laravel
 ```
 
 Run the interactive installer:
 
 ```bash
-ddev artisan pwa:install
+php artisan pwa:install
 ```
+
+> **DDEV users:** prefix all commands with `ddev` — e.g. `ddev composer require ...`, `ddev artisan ...`, `ddev npm ...`.
 
 This publishes `config/pwa.php` and prints the next steps.
 
@@ -46,7 +48,7 @@ This publishes `config/pwa.php` and prints the next steps.
 Put a square PNG (512×512 or larger) at `resources/images/pwa-icon.png`, then generate all sizes:
 
 ```bash
-ddev artisan pwa:generate-icons
+php artisan pwa:generate-icons
 ```
 
 Icons are written to `public/icons/` and cover standard, maskable, Apple Touch, and favicon sizes.
@@ -78,7 +80,7 @@ Icons are written to `public/icons/` and cover standard, maskable, Apple Touch, 
 **Via npm (recommended):**
 
 ```bash
-ddev npm install -D vite-plugin-pwa @slfomin/pwa-laravel
+npm install -D vite-plugin-pwa @slfomin/pwa-laravel
 ```
 
 **Via vendor dist (without installing `@slfomin/pwa-laravel` from npm):**
@@ -93,7 +95,7 @@ import { laravelPwa } from '../../vendor/slfomin/pwa-laravel/dist/index.js';
 ```
 
 > `vite-plugin-pwa` is a required peer dependency and must still be installed via your package manager (npm, yarn, pnpm, etc.):
-> `ddev npm install -D vite-plugin-pwa`.
+> `npm install -D vite-plugin-pwa`.
 
 ### 4. Configure Vite
 
@@ -123,7 +125,7 @@ export default defineConfig({
 ### 5. Build
 
 ```bash
-ddev npm run build
+npm run build
 ```
 
 That's it — your Laravel app is now a PWA.
@@ -285,9 +287,9 @@ class AuthController
 - Use `manifest.data.shortcuts` in `config/pwa.php` to provide a static list instead.
 
 ```bash
-ddev artisan pwa:shortcuts:list   # inspect discovered shortcuts
-ddev artisan pwa:shortcuts:cache  # pre-warm cache (run after route:cache in deploy)
-ddev artisan pwa:shortcuts:clear  # flush cache
+php artisan pwa:shortcuts:list   # inspect discovered shortcuts
+php artisan pwa:shortcuts:cache  # pre-warm cache (run after route:cache in deploy)
+php artisan pwa:shortcuts:clear  # flush cache
 ```
 
 See [docs/shortcuts.md](docs/shortcuts.md) for the full reference.
@@ -403,10 +405,10 @@ See [docs/events.md](docs/events.md) for the full reference.
 ## Testing
 
 ```bash
-ddev composer test      # Pest (119 tests)
-ddev composer analyse   # PHPStan level 8
-ddev composer format    # Laravel Pint
-ddev composer ci        # all three in sequence
+composer test      # Pest (119 tests)
+composer analyse   # PHPStan level 8
+composer format    # Laravel Pint
+composer ci        # all three in sequence
 ```
 
 ---

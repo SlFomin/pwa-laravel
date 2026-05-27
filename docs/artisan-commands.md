@@ -7,7 +7,7 @@
 Interactive installer. Run once after requiring the package.
 
 ```bash
-ddev artisan pwa:install
+php artisan pwa:install
 ```
 
 Steps performed:
@@ -44,13 +44,13 @@ Examples:
 
 ```bash
 # Generate with default config
-ddev artisan pwa:generate-icons
+php artisan pwa:generate-icons
 
 # Validate a different source file
-ddev artisan pwa:generate-icons resources/images/logo.png --dry-run
+php artisan pwa:generate-icons resources/images/logo.png --dry-run
 
 # Write to a custom directory
-ddev artisan pwa:generate-icons --output=public/pwa-icons
+php artisan pwa:generate-icons --output=public/pwa-icons
 ```
 
 ---
@@ -74,13 +74,13 @@ Examples:
 
 ```bash
 # Generate to the default location
-ddev artisan pwa:publish-manifest
+php artisan pwa:publish-manifest
 
 # Human-readable JSON for debugging
-ddev artisan pwa:publish-manifest --pretty
+php artisan pwa:publish-manifest --pretty
 
 # Write to a custom location
-ddev artisan pwa:publish-manifest --path=public/my-manifest.webmanifest
+php artisan pwa:publish-manifest --path=public/my-manifest.webmanifest
 ```
 
 > **Note:** The generated file contains no hashed asset filenames — those are inserted by
@@ -102,8 +102,8 @@ pwa:shortcuts:list [--no-cache]
 | `--no-cache` | Bypass the cache and scan routes directly |
 
 ```bash
-ddev artisan pwa:shortcuts:list
-ddev artisan pwa:shortcuts:list --no-cache
+php artisan pwa:shortcuts:list
+php artisan pwa:shortcuts:list --no-cache
 ```
 
 ---
@@ -114,7 +114,7 @@ Pre-warms the shortcuts cache by running discovery and storing the result.
 Run this in your deploy pipeline after `route:cache`.
 
 ```bash
-ddev artisan pwa:shortcuts:cache
+php artisan pwa:shortcuts:cache
 ```
 
 Has no effect (warns) when `pwa.shortcuts.cache_enabled` is `false`.
@@ -126,7 +126,7 @@ Has no effect (warns) when `pwa.shortcuts.cache_enabled` is `false`.
 Flushes the shortcuts cache.
 
 ```bash
-ddev artisan pwa:shortcuts:clear
+php artisan pwa:shortcuts:clear
 ```
 
 Has no effect (warns) when `pwa.shortcuts.cache_enabled` is `false`.
@@ -138,7 +138,7 @@ Has no effect (warns) when `pwa.shortcuts.cache_enabled` is `false`.
 Lists all registered icon sets — primarily the globally-configured sets from `config('pwa.icon_sets')`.
 
 ```bash
-ddev artisan pwa:icon-sets:list
+php artisan pwa:icon-sets:list
 ```
 
 Example output:
@@ -161,11 +161,11 @@ admin:
 ## CI / tooling commands (via `composer.json`)
 
 ```bash
-ddev composer test          # Run Pest test suite
-ddev composer test-coverage # Pest with coverage (requires Xdebug or PCOV)
-ddev composer analyse       # PHPStan level 8
-ddev composer format        # Laravel Pint (fix)
-ddev composer format-test   # Laravel Pint (check only)
-ddev composer rector        # Rector (automatic code upgrades)
-ddev composer ci            # format-test + analyse + test (full CI suite)
+composer test          # Run Pest test suite
+composer test-coverage # Pest with coverage (requires Xdebug or PCOV)
+composer analyse       # PHPStan level 8
+composer format        # Laravel Pint (fix)
+composer format-test   # Laravel Pint (check only)
+composer rector        # Rector (automatic code upgrades)
+composer ci            # format-test + analyse + test (full CI suite)
 ```

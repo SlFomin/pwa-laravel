@@ -29,7 +29,7 @@ PWA_SW_STRATEGY=injectManifest
 Publish the stub:
 
 ```bash
-ddev artisan vendor:publish --tag=laravel-pwa-stubs
+php artisan vendor:publish --tag=laravel-pwa-stubs
 ```
 
 Edit `resources/js/sw-custom.js` (the stub), then reference it in `vite.config.js`:

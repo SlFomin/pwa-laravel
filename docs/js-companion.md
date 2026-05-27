@@ -13,7 +13,7 @@
 ### Option A — via npm (recommended for most projects)
 
 ```bash
-ddev npm install -D vite-plugin-pwa @slfomin/pwa-laravel
+npm install -D vite-plugin-pwa @slfomin/pwa-laravel
 ```
 
 Then import normally:
@@ -26,7 +26,7 @@ import { usePwa } from '@slfomin/pwa-laravel/vue';   // or /react or /svelte
 ### Option B — from the composer vendor directory (no separate npm install)
 
 Pre-built `dist/` files are committed to the repository and shipped inside the composer package.
-After `ddev composer install`, they are available at `vendor/slfomin/pwa-laravel/dist/`.
+After `composer install`, they are available at `vendor/slfomin/pwa-laravel/dist/`.
 
 ```js
 // vite.config.js
@@ -41,7 +41,7 @@ import { usePwa } from '../../vendor/slfomin/pwa-laravel/dist/svelte.js';
 ```
 
 > **Note:** `vite-plugin-pwa` is still required as a peer dependency even when using Option B —
-> install it with `ddev npm install -D vite-plugin-pwa`.
+> install it with `npm install -D vite-plugin-pwa`.
 
 **Using a Vite alias (cleaner vendor path):**
 
@@ -125,8 +125,8 @@ The `dist/` files are pre-built and committed to the repository. You only need t
 modifying the TypeScript source:
 
 ```bash
-ddev npm run build     # one-off build
-ddev npm run dev       # watch mode
+npm run build     # one-off build
+npm run dev       # watch mode
 ```
 
 The `prepare` lifecycle script runs automatically on `npm install`, so installing from a git URL

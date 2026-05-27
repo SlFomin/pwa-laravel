@@ -17,7 +17,7 @@ PWA_MANIFEST_DRIVER=static
 ```
 
 The file `public/build/manifest.webmanifest` is produced automatically when you run
-`ddev npm run build` with `laravelPwa()` in `vite.config.js`.
+`npm run build` with `laravelPwa()` in `vite.config.js`.
 
 ### Fallback before first build
 
