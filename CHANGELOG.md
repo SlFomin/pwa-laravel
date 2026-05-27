@@ -1,4 +1,32 @@
 
+# [0.2.0](https://github.com/slfomin/pwa-laravel/compare/v0.1.0...v0.2.0) (2026-05-25)
+
+
+### Bug Fixes
+
+* **deps:** Восстановлена работа npm ci на Node 24 ([593798f](https://github.com/slfomin/pwa-laravel/commit/593798f1d36c6d60e4ab5cab21ac53ce8683228d)), closes [#4828](https://github.com/slfomin/pwa-laravel/issues/4828)
+* **phpstan:** Восстановлены аннотации типов в AttributeIconSetRegistry ([6233b06](https://github.com/slfomin/pwa-laravel/commit/6233b06c00381f306d52c909d64e7694e3e7ad59))
+* **phpstan:** Исправлены ошибки статического анализа ([c104800](https://github.com/slfomin/pwa-laravel/commit/c10480020284a3853ee223291e272a95ae7ba90b))
+* **provider:** Зарегистрирован RouteAttributeDiscoverer в контейнере ([0e07183](https://github.com/slfomin/pwa-laravel/commit/0e071838441ce2504add42333bcab060c31d3f74))
+* **shortcuts:** Исправлен ShortcutsClearCommand — используется ShortcutDiscoverer ([3432bfc](https://github.com/slfomin/pwa-laravel/commit/3432bfcf442e4b6229f1d4c43fba0822bb1626b9))
+* **tests:** Вынесен AmbiguousIconSetController в отдельный файл ([6bccb80](https://github.com/slfomin/pwa-laravel/commit/6bccb802bc30db97b69a000e90d16ef9c64857d4))
+
+
+### Features
+
+* **config:** Добавлена секция shortcuts в pwa.php ([6d143fe](https://github.com/slfomin/pwa-laravel/commit/6d143feeb3cef0509af7d8dde9df017462f15164))
+* **core/shortcuts:** Добавлены DefaultIconResolver и FilesystemIconMetadataProbe ([45224e8](https://github.com/slfomin/pwa-laravel/commit/45224e82b43ca3b494c28f1abea23922bd77c3da))
+* **core/shortcuts:** Добавлены DTO-классы шорткатов ([8144471](https://github.com/slfomin/pwa-laravel/commit/8144471ca4bf69752330cd0d04763bf8341a9e99))
+* **core/shortcuts:** Добавлены контракты и исключение ([a15bf76](https://github.com/slfomin/pwa-laravel/commit/a15bf76c554ffaeb7f2e2533dd6637dcf4afbe1c))
+* **laravel/shortcuts:** Добавлен CachedDiscoverer ([e19d588](https://github.com/slfomin/pwa-laravel/commit/e19d588762d2213e0309f5c5938f0ffdd9f410c4))
+* **laravel/shortcuts:** Добавлен RouteAttributeDiscoverer ([c28750e](https://github.com/slfomin/pwa-laravel/commit/c28750e0d9dce94a133f7ae527feaec78d149190))
+* **laravel/shortcuts:** Добавлены Artisan-команды шорткатов ([72a6014](https://github.com/slfomin/pwa-laravel/commit/72a6014e6d04a311e6971d6a88d6cb2fd1b167ab))
+* **laravel/shortcuts:** Добавлены атрибуты PwaShortcut и PwaIconSet ([90e3bf6](https://github.com/slfomin/pwa-laravel/commit/90e3bf67c635e3ad19461cb63a4015c1f20e521d))
+* **manifest:** Добавлен метод has() в ManifestBuilder ([03ac9b4](https://github.com/slfomin/pwa-laravel/commit/03ac9b45cc8a4db600053232e58bee54551b36d9))
+* **manifest:** Добавлена авто-инъекция обнаруженных шорткатов в DynamicManifestDriver ([3273ced](https://github.com/slfomin/pwa-laravel/commit/3273ced0fe4464dfea9c129570b0436222cb0b28))
+* **provider:** Подключены шорткаты в ServiceProvider ([35d8dec](https://github.com/slfomin/pwa-laravel/commit/35d8decd9fec053e4140552f0101a0fe614af251))
+* **shortcuts:** Добавлена поддержка именованных сетов иконок (icon sets) ([00cf9c7](https://github.com/slfomin/pwa-laravel/commit/00cf9c790d42b387ba391a963d0909a1391f464c))
+
 # [0.1.0](https://github.com/slfomin/pwa-laravel/compare/v0.0.1...v0.1.0) (2026-05-23)
 
 
