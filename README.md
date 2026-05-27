@@ -81,10 +81,10 @@ Icons are written to `public/icons/` and cover standard, maskable, Apple Touch, 
 ddev npm install -D vite-plugin-pwa @slfomin/pwa-laravel
 ```
 
-**From the composer package (no npm required):**
+**Via vendor dist (without installing `@slfomin/pwa-laravel` from npm):**
 
-Pre-built files are shipped inside the composer package at `vendor/slfomin/pwa-laravel/dist/`.
-Import directly in `vite.config.js`:
+Pre-built files are bundled inside the composer package at `vendor/slfomin/pwa-laravel/dist/`.
+Import the artifact directly in `vite.config.js` — no separate npm install for this package needed:
 
 ```js
 import { laravelPwa } from '../../vendor/slfomin/pwa-laravel/dist/index.js';
@@ -92,7 +92,7 @@ import { laravelPwa } from '../../vendor/slfomin/pwa-laravel/dist/index.js';
 // import { usePwa } from '../../vendor/slfomin/pwa-laravel/dist/vue.js';
 ```
 
-> `vite-plugin-pwa` is still a required peer dependency — install it with
+> `vite-plugin-pwa` is a required peer dependency and must still be installed via your package manager (npm, yarn, pnpm, etc.):
 > `ddev npm install -D vite-plugin-pwa`.
 
 ### 4. Configure Vite
