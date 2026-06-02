@@ -1,0 +1,31 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": ["ESNext", "DOM", "DOM.Iterable"],
+    "strict": true,
+    "noEmit": true,
+    "jsx": "preserve",
+    "isolatedModules": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "types": ["vite/client", "vite-plugin-pwa/client"],
+    "paths": {
+      "@slfomin/pwa-laravel": ["./resources/js/index.ts"],
+      "@slfomin/pwa-laravel/vue": ["./resources/js/inertia/vue.ts"],
+      "@slfomin/pwa-laravel/react": ["./resources/js/inertia/react.ts"],
+      "@slfomin/pwa-laravel/svelte": ["./resources/js/inertia/svelte.ts"],
+      "@/*": ["./workbench/resources/js/*"]
+    }
+  },
+  "include": [
+    "workbench/resources/js/**/*.ts",
+    "workbench/resources/js/**/*.d.ts",
+    "workbench/resources/js/**/*.vue",
+    "vite.config.ts"
+  ],
+  "exclude": ["node_modules", "dist", "vendor"]
+}
