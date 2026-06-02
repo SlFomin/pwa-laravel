@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+
+## Description: Build the workbench frontend for a real PWA (sw.js, assets) and serve it instead of the Vite dev server
+## Usage: build-workbench
+## Example: "ddev build-workbench"
+## ProjectTypes: laravel
+## ExecRaw: false
+
+set -e
+
+cd "${DDEV_COMPOSER_ROOT:-/var/www/html}" || exit 1
+
+# Production build of the demo (sw.js, manifest assets) into public/build.
+npm run build:workbench
+
+# Ensure the PWA icon set exists (needed by the dynamic manifest).
+vendor/bin/testbench pwa:generate-icons --ansi
+
+# Drop the Vite "hot" file so Laravel serves the built assets, not the dev server.
+# (The dev daemon recreates it on the next `ddev restart`.)
+rm -f vendor/orchestra/testbench-core/laravel/public/hot
+
+echo ""
+echo "Workbench built. The site now serves the production PWA build."
+echo "Run 'ddev restart' to return to the Vite dev server (HMR)."

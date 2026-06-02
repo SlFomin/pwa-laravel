@@ -1,0 +1,19 @@
+# Конфигурация фронтенда (Vite dev server)
+# Запускает Vite внутри web-контейнера как демон (supervisord)
+# Файл мержится с основным config.yaml (массивы сливаются).
+
+# Версия Node.js
+nodejs_version: "22"
+
+# Пробрасываем порт Vite dev server наружу через ddev-router.
+web_extra_exposed_ports:
+  - name: frontend
+    container_port: 5173
+    http_port: 5172
+    https_port: 5173
+
+# Демон для Vite dev server
+web_extra_daemons:
+  - name: frontend
+    command: bash -c 'npm install --include=dev && npm run workbench'
+    directory: /var/www/html
