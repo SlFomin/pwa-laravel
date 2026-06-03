@@ -30,7 +30,26 @@ describe('laravelPwa', () => {
         expect(opts.workbox.cleanupOutdatedCaches).toBe(true);
         expect(opts.workbox.clientsClaim).toBe(true);
         expect(opts.workbox.skipWaiting).toBe(false);
+        expect(opts.workbox.inlineWorkboxRuntime).toBe(true);
         expect(opts.devOptions.enabled).toBe(false);
+    });
+
+    it('по умолчанию делает precache-URL абсолютными от /build/', () => {
+        laravelPwa();
+        const opts = getOptions();
+        expect(opts.workbox.modifyURLPrefix).toEqual({ '': '/build/' });
+    });
+
+    it('опция base переопределяет префикс build-каталога (+ нормализует слеш)', () => {
+        laravelPwa({ base: '/assets' });
+        const opts = getOptions();
+        expect(opts.workbox.modifyURLPrefix).toEqual({ '': '/assets/' });
+    });
+
+    it('пользовательский workbox.modifyURLPrefix имеет приоритет', () => {
+        laravelPwa({ workbox: { modifyURLPrefix: { 'foo/': 'bar/' } } });
+        const opts = getOptions();
+        expect(opts.workbox.modifyURLPrefix).toEqual({ 'foo/': 'bar/' });
     });
 
     it('пользовательские опции перезаписывают дефолтные', () => {
