@@ -138,16 +138,25 @@ it('ServiceWorkerStrategy binding resolves InjectManifest when configured', func
 // --- ServiceWorkerController ---
 
 it('GET /sw.js returns 404 when file does not exist', function (): void {
-    config(['pwa.service_worker.url' => '/sw.js']);
+    config([
+        'pwa.service_worker.url' => '/sw.js',
+        // Чистый несуществующий build-каталог — гарантируем отсутствие sw.js.
+        'pwa.vite.build_path' => sys_get_temp_dir().'/pwa-sw-'.uniqid(),
+    ]);
 
     $response = $this->get('/sw.js');
     $response->assertStatus(404);
 });
 
 it('GET /sw.js returns 200 with JS content type when file exists', function (): void {
-    config(['pwa.service_worker.url' => '/sw.js']);
+    $buildDir = sys_get_temp_dir().'/pwa-sw-'.uniqid();
+    mkdir($buildDir, 0777, true);
+    config([
+        'pwa.service_worker.url' => '/sw.js',
+        'pwa.vite.build_path' => $buildDir,
+    ]);
 
-    $swPath = public_path('sw.js');
+    $swPath = $buildDir.'/sw.js';
     file_put_contents($swPath, "self.addEventListener('fetch', function(){});");
 
     try {
@@ -156,16 +165,20 @@ it('GET /sw.js returns 200 with JS content type when file exists', function (): 
         $response->assertHeader('Content-Type', 'application/javascript; charset=utf-8');
     } finally {
         unlink($swPath);
+        rmdir($buildDir);
     }
 });
 
 it('GET /sw.js response includes Service-Worker-Allowed header', function (): void {
+    $buildDir = sys_get_temp_dir().'/pwa-sw-'.uniqid();
+    mkdir($buildDir, 0777, true);
     config([
         'pwa.service_worker.url' => '/sw.js',
         'pwa.service_worker.scope' => '/',
+        'pwa.vite.build_path' => $buildDir,
     ]);
 
-    $swPath = public_path('sw.js');
+    $swPath = $buildDir.'/sw.js';
     file_put_contents($swPath, 'self.skipWaiting();');
 
     try {
@@ -173,18 +186,22 @@ it('GET /sw.js response includes Service-Worker-Allowed header', function (): vo
         $response->assertHeader('Service-Worker-Allowed', '/');
     } finally {
         unlink($swPath);
+        rmdir($buildDir);
     }
 });
 
 // --- PwaHeaders middleware ---
 
 it('PwaHeaders adds service-worker headers to sw url', function (): void {
+    $buildDir = sys_get_temp_dir().'/pwa-sw-'.uniqid();
+    mkdir($buildDir, 0777, true);
     config([
         'pwa.service_worker.url' => '/sw.js',
         'pwa.headers.service_worker' => ['Service-Worker-Allowed' => '/'],
+        'pwa.vite.build_path' => $buildDir,
     ]);
 
-    $swPath = public_path('sw.js');
+    $swPath = $buildDir.'/sw.js';
     file_put_contents($swPath, 'self.skipWaiting();');
 
     try {
@@ -192,6 +209,7 @@ it('PwaHeaders adds service-worker headers to sw url', function (): void {
         $response->assertHeader('Service-Worker-Allowed', '/');
     } finally {
         unlink($swPath);
+        rmdir($buildDir);
     }
 });
 
