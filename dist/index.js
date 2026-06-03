@@ -1,6 +1,7 @@
 import { VitePWA } from 'vite-plugin-pwa';
 
 // resources/js/plugin.ts
+var DEFAULT_BUILD_BASE = "/build/";
 var LARAVEL_DEFAULTS = {
   registerType: "autoUpdate",
   manifestFilename: "manifest.webmanifest",
@@ -9,7 +10,11 @@ var LARAVEL_DEFAULTS = {
   workbox: {
     cleanupOutdatedCaches: true,
     clientsClaim: true,
-    skipWaiting: false
+    skipWaiting: false,
+    // Встраиваем рантайм Workbox прямо в sw.js: иначе он подключается
+    // относительным importScripts('./workbox-*.js'), что ломается, когда
+    // sw.js отдаётся не из build-каталога, а с корня (/sw.js).
+    inlineWorkboxRuntime: true
   },
   devOptions: {
     enabled: false
@@ -29,8 +34,10 @@ function laravelPwa(options = {}) {
     inertia = false,
     excludeFromSW = [],
     navigateFallback,
+    base,
     ...vitePwaOptions
   } = options;
+  const buildBase = (base ?? DEFAULT_BUILD_BASE).replace(/\/?$/, "/");
   const denylist = [
     ...inertia ? DEFAULT_INERTIA_EXCLUDES : [],
     ...excludeFromSW.map((p) => p instanceof RegExp ? p : new RegExp(p)),
@@ -42,6 +49,10 @@ function laravelPwa(options = {}) {
     ...vitePwaOptions,
     workbox: {
       ...LARAVEL_DEFAULTS.workbox,
+      // Делаем precache-URL абсолютными (`assets/x` → `/build/assets/x`),
+      // чтобы SW корректно резолвил ассеты, будучи отданным с корня /sw.js.
+      // Пользователь может переопределить через workbox.modifyURLPrefix.
+      modifyURLPrefix: { "": buildBase },
       ...vitePwaOptions.workbox,
       ...resolvedFallback !== null ? { navigateFallback: resolvedFallback } : {},
       ...denylist.length > 0 ? { navigateFallbackDenylist: denylist } : {}

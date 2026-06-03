@@ -7,6 +7,15 @@ interface LaravelPwaOptions extends Partial<VitePWAOptions> {
     excludeFromSW?: (string | RegExp)[];
     /** Override navigate fallback URL. Pass null to disable. */
     navigateFallback?: string | null;
+    /**
+     * Public URL prefix where the built assets live — the laravel-vite-plugin
+     * `buildDirectory` served path (default `/build/`). Used to rewrite the
+     * service worker's precache URLs to absolute paths so the SW keeps working
+     * when served from a different location than the build dir (the package
+     * serves it from the root `/sw.js`). Override per build to support multiple
+     * PWAs with different build directories.
+     */
+    base?: string;
 }
 interface PwaRegisterOptions {
     onNeedRefresh?: () => void;

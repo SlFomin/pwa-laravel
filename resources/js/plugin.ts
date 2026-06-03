@@ -2,6 +2,9 @@ import type { Plugin } from 'vite';
 import { VitePWA, type VitePWAOptions } from 'vite-plugin-pwa';
 import type { LaravelPwaOptions } from './types';
 
+// Дефолтный публичный префикс ассетов laravel-vite-plugin (buildDirectory).
+const DEFAULT_BUILD_BASE = '/build/';
+
 const LARAVEL_DEFAULTS: Partial<VitePWAOptions> = {
     registerType: 'autoUpdate',
     manifestFilename: 'manifest.webmanifest',
@@ -11,6 +14,10 @@ const LARAVEL_DEFAULTS: Partial<VitePWAOptions> = {
         cleanupOutdatedCaches: true,
         clientsClaim: true,
         skipWaiting: false,
+        // Встраиваем рантайм Workbox прямо в sw.js: иначе он подключается
+        // относительным importScripts('./workbox-*.js'), что ломается, когда
+        // sw.js отдаётся не из build-каталога, а с корня (/sw.js).
+        inlineWorkboxRuntime: true,
     },
     devOptions: {
         enabled: false,
@@ -32,8 +39,13 @@ export function laravelPwa(options: LaravelPwaOptions = {}): Plugin | Plugin[] {
         inertia = false,
         excludeFromSW = [],
         navigateFallback,
+        base,
         ...vitePwaOptions
     } = options;
+
+    // Префикс build-каталога с гарантированным завершающим слешем
+    // ('/build' → '/build/'), чтобы precache-URL стали абсолютными.
+    const buildBase = (base ?? DEFAULT_BUILD_BASE).replace(/\/?$/, '/');
 
     const denylist: RegExp[] = [
         ...(inertia ? DEFAULT_INERTIA_EXCLUDES : []),
@@ -53,6 +65,10 @@ export function laravelPwa(options: LaravelPwaOptions = {}): Plugin | Plugin[] {
         ...vitePwaOptions,
         workbox: {
             ...LARAVEL_DEFAULTS.workbox,
+            // Делаем precache-URL абсолютными (`assets/x` → `/build/assets/x`),
+            // чтобы SW корректно резолвил ассеты, будучи отданным с корня /sw.js.
+            // Пользователь может переопределить через workbox.modifyURLPrefix.
+            modifyURLPrefix: { '': buildBase },
             ...vitePwaOptions.workbox,
             ...(resolvedFallback !== null ? { navigateFallback: resolvedFallback } : {}),
             ...(denylist.length > 0 ? { navigateFallbackDenylist: denylist } : {}),
