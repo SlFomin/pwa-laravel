@@ -45,6 +45,30 @@ laravelPwa({
 
 ---
 
+## Output location & serving
+
+`vite-plugin-pwa` emits the service worker into the Vite build directory — with
+`laravel-vite-plugin` that is `public/build/sw.js` (not the public root). The package serves it
+at the configured public URL (`pwa.service_worker.url`, default `/sw.js`) through
+`ServiceWorkerController`, which reads the file from `pwa.vite.build_path` and adds the
+`Service-Worker-Allowed: /` header so a worker served from `/sw.js` can claim the root scope.
+
+Because the SW physically lives under `/build/` but is served from `/sw.js`, its internal
+references must be absolute. `laravelPwa()` handles this automatically:
+
+- `workbox.inlineWorkboxRuntime: true` — bundles the Workbox runtime into `sw.js` (no relative
+  `importScripts('./workbox-*.js')` that would 404 from the root).
+- `workbox.modifyURLPrefix` — rewrites precache URLs to absolute paths (`assets/x` → `/build/x`).
+
+If your build directory is served from a path other than `/build/`, pass it via the `base` option
+(this also lets multiple PWAs use different build directories):
+
+```ts
+laravelPwa({ base: '/build/' })
+```
+
+---
+
 ## Registration
 
 ### Blade directive (recommended)
@@ -83,14 +107,8 @@ setupPwa({
 ## Headers
 
 The `PwaHeaders` middleware sets correct HTTP headers on SW and manifest responses. It is applied
-automatically to the manifest route. For the SW file (served statically or via a custom route) add
-the middleware to your web server or to the route:
-
-```php
-// routes/web.php
-Route::get('/sw.js', fn () => response()->file(public_path('sw.js')))
-    ->middleware('pwa.headers');
-```
+automatically to both package routes — the manifest route and the SW route (`pwa.service_worker.url`,
+served by `ServiceWorkerController`). You do not need to register a route for the SW yourself.
 
 Default headers set by the middleware:
 
