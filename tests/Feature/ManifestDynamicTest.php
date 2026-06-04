@@ -67,7 +67,11 @@ it('dynamic driver skips cache when cache disabled', function (): void {
 });
 
 it('dynamic driver caches manifest when cache enabled', function (): void {
-    config(['pwa.manifest.dynamic.cache' => true]);
+    config([
+        'pwa.manifest.dynamic.cache' => true,
+        // Без этого default-стор = database, а таблицы cache в :memory: нет.
+        'cache.default' => 'array',
+    ]);
 
     $driver = app(DynamicManifestDriver::class);
     $first = $driver->resolve(Request::create('/'));
