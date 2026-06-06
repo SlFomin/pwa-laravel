@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace SlFomin\PwaLaravel\Attributes;
+namespace SlFomin\PwaLaravel\Core\Attributes;
 
 use SlFomin\PwaLaravel\Core\Shortcuts\IconSetRegistry;
 use SlFomin\PwaLaravel\Core\Shortcuts\ShortcutIcon;

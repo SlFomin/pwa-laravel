@@ -7,7 +7,7 @@ namespace SlFomin\PwaLaravel\Shortcuts;
 use Illuminate\Routing\Route;
 use Illuminate\Routing\RouteCollectionInterface;
 use ReflectionMethod;
-use SlFomin\PwaLaravel\Attributes\PwaShortcut;
+use SlFomin\PwaLaravel\Core\Attributes\PwaShortcut;
 use SlFomin\PwaLaravel\Core\Shortcuts\IconResolutionRequest;
 use SlFomin\PwaLaravel\Core\Shortcuts\IconResolver;
 use SlFomin\PwaLaravel\Core\Shortcuts\Shortcut;

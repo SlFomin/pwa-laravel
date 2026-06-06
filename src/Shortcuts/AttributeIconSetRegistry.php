@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace SlFomin\PwaLaravel\Shortcuts;
 
 use ReflectionClass;
-use SlFomin\PwaLaravel\Attributes\PwaIconSet;
+use SlFomin\PwaLaravel\Core\Attributes\PwaIconSet;
 use SlFomin\PwaLaravel\Core\Exceptions\AmbiguousIconSetException;
 use SlFomin\PwaLaravel\Core\Exceptions\IconSetNotFoundException;
 use SlFomin\PwaLaravel\Core\Shortcuts\IconSetRegistry;

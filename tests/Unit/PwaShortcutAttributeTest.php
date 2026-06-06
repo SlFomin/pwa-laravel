@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use SlFomin\PwaLaravel\Attributes\PwaShortcut;
+use SlFomin\PwaLaravel\Core\Attributes\PwaShortcut;
 use SlFomin\PwaLaravel\Core\Exceptions\InvalidShortcutDefinitionException;
 use SlFomin\PwaLaravel\Core\Shortcuts\ShortcutIcon;
 

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace SlFomin\PwaLaravel\Tests\Fixtures;
 
-use SlFomin\PwaLaravel\Attributes\PwaShortcut;
+use SlFomin\PwaLaravel\Core\Attributes\PwaShortcut;
 use SlFomin\PwaLaravel\Core\Shortcuts\ShortcutIcon;
 
 /**

@@ -15,6 +15,8 @@ use SlFomin\PwaLaravel\Contracts\IconGenerator;
 use SlFomin\PwaLaravel\Contracts\ManifestDriver;
 use SlFomin\PwaLaravel\Contracts\ManifestResolver;
 use SlFomin\PwaLaravel\Contracts\ServiceWorkerStrategy;
+use SlFomin\PwaLaravel\Core\Attributes\PwaIconSet;
+use SlFomin\PwaLaravel\Core\Attributes\PwaShortcut;
 use SlFomin\PwaLaravel\Core\Exceptions\AmbiguousIconSetException;
 use SlFomin\PwaLaravel\Core\Exceptions\IconGenerationException;
 use SlFomin\PwaLaravel\Core\Exceptions\IconSetNotFoundException;
@@ -64,6 +66,8 @@ class PwaLaravelServiceProvider extends PackageServiceProvider
         'SlFomin\\PwaLaravel\\Exceptions\\IconGenerationException' => IconGenerationException::class,
         'SlFomin\\PwaLaravel\\Exceptions\\IconSetNotFoundException' => IconSetNotFoundException::class,
         'SlFomin\\PwaLaravel\\Exceptions\\AmbiguousIconSetException' => AmbiguousIconSetException::class,
+        'SlFomin\\PwaLaravel\\Attributes\\PwaShortcut' => PwaShortcut::class,
+        'SlFomin\\PwaLaravel\\Attributes\\PwaIconSet' => PwaIconSet::class,
     ];
 
     public function registeringPackage(): void
