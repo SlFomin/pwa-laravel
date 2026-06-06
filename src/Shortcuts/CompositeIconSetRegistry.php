@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace SlFomin\PwaLaravel\Shortcuts;
 
+use SlFomin\PwaLaravel\Core\Exceptions\IconSetNotFoundException;
 use SlFomin\PwaLaravel\Core\Shortcuts\IconSetRegistry;
-use SlFomin\PwaLaravel\Exceptions\IconSetNotFoundException;
 
 /**
  * Composes multiple registries in priority order. Attribute-based lookup

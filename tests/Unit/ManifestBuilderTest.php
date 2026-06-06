@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use SlFomin\PwaLaravel\Exceptions\InvalidManifestException;
+use SlFomin\PwaLaravel\Core\Exceptions\InvalidManifestException;
 use SlFomin\PwaLaravel\Manifest\ManifestBuilder;
 
 it('creates builder from array', function (): void {

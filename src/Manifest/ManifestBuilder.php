@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace SlFomin\PwaLaravel\Manifest;
 
 use JsonSerializable;
-use SlFomin\PwaLaravel\Exceptions\InvalidManifestException;
+use SlFomin\PwaLaravel\Core\Exceptions\InvalidManifestException;
 
 final class ManifestBuilder implements JsonSerializable
 {

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace SlFomin\PwaLaravel\Contracts;
 
-use SlFomin\PwaLaravel\Exceptions\IconGenerationException;
+use SlFomin\PwaLaravel\Core\Exceptions\IconGenerationException;
 
 interface IconGenerator
 {

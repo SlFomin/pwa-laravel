@@ -6,10 +6,10 @@ namespace SlFomin\PwaLaravel\Shortcuts;
 
 use ReflectionClass;
 use SlFomin\PwaLaravel\Attributes\PwaIconSet;
+use SlFomin\PwaLaravel\Core\Exceptions\AmbiguousIconSetException;
+use SlFomin\PwaLaravel\Core\Exceptions\IconSetNotFoundException;
 use SlFomin\PwaLaravel\Core\Shortcuts\IconSetRegistry;
 use SlFomin\PwaLaravel\Core\Shortcuts\ShortcutIcon;
-use SlFomin\PwaLaravel\Exceptions\AmbiguousIconSetException;
-use SlFomin\PwaLaravel\Exceptions\IconSetNotFoundException;
 
 /**
  * Reads icon sets from `PwaIconSet` class attributes on the given context class.

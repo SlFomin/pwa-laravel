@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use SlFomin\PwaLaravel\Exceptions\IconGenerationException;
+use SlFomin\PwaLaravel\Core\Exceptions\IconGenerationException;
 use SlFomin\PwaLaravel\Manifest\IconProcessor;
 
 // Paths to test fixtures

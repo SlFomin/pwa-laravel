@@ -15,6 +15,11 @@ use SlFomin\PwaLaravel\Contracts\IconGenerator;
 use SlFomin\PwaLaravel\Contracts\ManifestDriver;
 use SlFomin\PwaLaravel\Contracts\ManifestResolver;
 use SlFomin\PwaLaravel\Contracts\ServiceWorkerStrategy;
+use SlFomin\PwaLaravel\Core\Exceptions\AmbiguousIconSetException;
+use SlFomin\PwaLaravel\Core\Exceptions\IconGenerationException;
+use SlFomin\PwaLaravel\Core\Exceptions\IconSetNotFoundException;
+use SlFomin\PwaLaravel\Core\Exceptions\InvalidManifestException;
+use SlFomin\PwaLaravel\Core\Exceptions\PwaException;
 use SlFomin\PwaLaravel\Core\Shortcuts\DefaultIconResolver;
 use SlFomin\PwaLaravel\Core\Shortcuts\FilesystemIconMetadataProbe;
 use SlFomin\PwaLaravel\Core\Shortcuts\IconMetadataProbe;
@@ -44,6 +49,28 @@ use Spatie\LaravelPackageTools\PackageServiceProvider;
 
 class PwaLaravelServiceProvider extends PackageServiceProvider
 {
+    /**
+     * Карта обратной совместимости: устаревший FQCN => канонический класс в Core.
+     *
+     * После переноса классов в неймспейс Core\ старые имена сохраняются как
+     * псевдонимы, поэтому существующие импорты пользователей продолжают работать.
+     * Удаляется в следующем мажорном релизе.
+     *
+     * @var array<string, class-string>
+     */
+    private const COMPAT_ALIASES = [
+        'SlFomin\\PwaLaravel\\Exceptions\\PwaException' => PwaException::class,
+        'SlFomin\\PwaLaravel\\Exceptions\\InvalidManifestException' => InvalidManifestException::class,
+        'SlFomin\\PwaLaravel\\Exceptions\\IconGenerationException' => IconGenerationException::class,
+        'SlFomin\\PwaLaravel\\Exceptions\\IconSetNotFoundException' => IconSetNotFoundException::class,
+        'SlFomin\\PwaLaravel\\Exceptions\\AmbiguousIconSetException' => AmbiguousIconSetException::class,
+    ];
+
+    public function registeringPackage(): void
+    {
+        $this->registerCompatibilityAliases();
+    }
+
     public function configurePackage(Package $package): void
     {
         $package
@@ -171,6 +198,15 @@ class PwaLaravelServiceProvider extends PackageServiceProvider
 
         if (InertiaDetector::installed() && config('pwa.inertia.auto_detect', true)) {
             $this->app->make(InertiaAdapter::class)->boot();
+        }
+    }
+
+    private function registerCompatibilityAliases(): void
+    {
+        foreach (self::COMPAT_ALIASES as $legacy => $canonical) {
+            if (! class_exists($legacy, false) && ! interface_exists($legacy, false)) {
+                class_alias($canonical, $legacy);
+            }
         }
     }
 

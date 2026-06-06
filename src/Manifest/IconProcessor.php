@@ -7,7 +7,7 @@ namespace SlFomin\PwaLaravel\Manifest;
 use Intervention\Image\Drivers\Gd\Driver as GdDriver;
 use Intervention\Image\ImageManager;
 use SlFomin\PwaLaravel\Contracts\IconGenerator;
-use SlFomin\PwaLaravel\Exceptions\IconGenerationException;
+use SlFomin\PwaLaravel\Core\Exceptions\IconGenerationException;
 
 final class IconProcessor implements IconGenerator
 {

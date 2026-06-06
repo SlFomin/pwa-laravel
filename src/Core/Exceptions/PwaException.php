@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace SlFomin\PwaLaravel\Exceptions;
+namespace SlFomin\PwaLaravel\Core\Exceptions;
 
 use RuntimeException;
 
