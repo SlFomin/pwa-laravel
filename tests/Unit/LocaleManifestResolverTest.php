@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 use Illuminate\Http\Request;
-use SlFomin\PwaLaravel\Manifest\ManifestBuilder;
+use SlFomin\PwaLaravel\Core\Manifest\ManifestBuilder;
 use SlFomin\PwaLaravel\Manifest\Resolvers\LocaleManifestResolver;
 
 it('returns default builder unchanged when no translations defined', function (): void {

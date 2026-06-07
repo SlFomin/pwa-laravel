@@ -11,17 +11,20 @@ use SlFomin\PwaLaravel\Console\PublishManifestCommand;
 use SlFomin\PwaLaravel\Console\ShortcutsCacheCommand;
 use SlFomin\PwaLaravel\Console\ShortcutsClearCommand;
 use SlFomin\PwaLaravel\Console\ShortcutsListCommand;
-use SlFomin\PwaLaravel\Contracts\IconGenerator;
 use SlFomin\PwaLaravel\Contracts\ManifestDriver;
 use SlFomin\PwaLaravel\Contracts\ManifestResolver;
-use SlFomin\PwaLaravel\Contracts\ServiceWorkerStrategy;
 use SlFomin\PwaLaravel\Core\Attributes\PwaIconSet;
 use SlFomin\PwaLaravel\Core\Attributes\PwaShortcut;
+use SlFomin\PwaLaravel\Core\Contracts\IconGenerator;
+use SlFomin\PwaLaravel\Core\Contracts\ServiceWorkerStrategy;
+use SlFomin\PwaLaravel\Core\Events\IconsGenerated;
+use SlFomin\PwaLaravel\Core\Events\ManifestPublished;
 use SlFomin\PwaLaravel\Core\Exceptions\AmbiguousIconSetException;
 use SlFomin\PwaLaravel\Core\Exceptions\IconGenerationException;
 use SlFomin\PwaLaravel\Core\Exceptions\IconSetNotFoundException;
 use SlFomin\PwaLaravel\Core\Exceptions\InvalidManifestException;
 use SlFomin\PwaLaravel\Core\Exceptions\PwaException;
+use SlFomin\PwaLaravel\Core\Manifest\ManifestBuilder;
 use SlFomin\PwaLaravel\Core\Shortcuts\DefaultIconResolver;
 use SlFomin\PwaLaravel\Core\Shortcuts\FilesystemIconMetadataProbe;
 use SlFomin\PwaLaravel\Core\Shortcuts\IconMetadataProbe;
@@ -68,6 +71,11 @@ class PwaLaravelServiceProvider extends PackageServiceProvider
         'SlFomin\\PwaLaravel\\Exceptions\\AmbiguousIconSetException' => AmbiguousIconSetException::class,
         'SlFomin\\PwaLaravel\\Attributes\\PwaShortcut' => PwaShortcut::class,
         'SlFomin\\PwaLaravel\\Attributes\\PwaIconSet' => PwaIconSet::class,
+        'SlFomin\\PwaLaravel\\Manifest\\ManifestBuilder' => ManifestBuilder::class,
+        'SlFomin\\PwaLaravel\\Contracts\\IconGenerator' => IconGenerator::class,
+        'SlFomin\\PwaLaravel\\Contracts\\ServiceWorkerStrategy' => ServiceWorkerStrategy::class,
+        'SlFomin\\PwaLaravel\\Events\\IconsGenerated' => IconsGenerated::class,
+        'SlFomin\\PwaLaravel\\Events\\ManifestPublished' => ManifestPublished::class,
     ];
 
     public function registeringPackage(): void

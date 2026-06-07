@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace SlFomin\PwaLaravel\Contracts;
+namespace SlFomin\PwaLaravel\Core\Contracts;
 
 use SlFomin\PwaLaravel\Core\Exceptions\IconGenerationException;
 

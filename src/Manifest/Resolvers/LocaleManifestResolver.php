@@ -6,7 +6,7 @@ namespace SlFomin\PwaLaravel\Manifest\Resolvers;
 
 use Illuminate\Http\Request;
 use SlFomin\PwaLaravel\Contracts\ManifestResolver;
-use SlFomin\PwaLaravel\Manifest\ManifestBuilder;
+use SlFomin\PwaLaravel\Core\Manifest\ManifestBuilder;
 
 final class LocaleManifestResolver implements ManifestResolver
 {

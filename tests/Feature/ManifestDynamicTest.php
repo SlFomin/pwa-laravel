@@ -5,8 +5,8 @@ declare(strict_types=1);
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use SlFomin\PwaLaravel\Contracts\ManifestResolver;
+use SlFomin\PwaLaravel\Core\Manifest\ManifestBuilder;
 use SlFomin\PwaLaravel\Manifest\Drivers\DynamicManifestDriver;
-use SlFomin\PwaLaravel\Manifest\ManifestBuilder;
 use SlFomin\PwaLaravel\Manifest\Resolvers\DefaultManifestResolver;
 
 beforeEach(function (): void {

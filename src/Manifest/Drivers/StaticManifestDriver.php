@@ -7,7 +7,7 @@ namespace SlFomin\PwaLaravel\Manifest\Drivers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use SlFomin\PwaLaravel\Contracts\ManifestDriver;
-use SlFomin\PwaLaravel\Manifest\ManifestBuilder;
+use SlFomin\PwaLaravel\Core\Manifest\ManifestBuilder;
 
 final class StaticManifestDriver implements ManifestDriver
 {

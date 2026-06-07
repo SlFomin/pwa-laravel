@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 use SlFomin\PwaLaravel\Core\Exceptions\InvalidManifestException;
-use SlFomin\PwaLaravel\Manifest\ManifestBuilder;
+use SlFomin\PwaLaravel\Core\Manifest\ManifestBuilder;
 
 it('creates builder from array', function (): void {
     $builder = ManifestBuilder::make([

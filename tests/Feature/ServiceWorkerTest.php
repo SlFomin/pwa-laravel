@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use SlFomin\PwaLaravel\Contracts\ServiceWorkerStrategy;
+use SlFomin\PwaLaravel\Core\Contracts\ServiceWorkerStrategy;
 use SlFomin\PwaLaravel\ServiceWorker\Strategies\GenerateSWStrategy;
 use SlFomin\PwaLaravel\ServiceWorker\Strategies\InjectManifestStrategy;
 use SlFomin\PwaLaravel\ServiceWorker\WorkerManager;

@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace SlFomin\PwaLaravel\Events;
 
 use Illuminate\Http\Request;
-use SlFomin\PwaLaravel\Manifest\ManifestBuilder;
+use SlFomin\PwaLaravel\Core\Manifest\ManifestBuilder;
 
 final class ManifestResolved
 {

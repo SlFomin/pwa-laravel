@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace SlFomin\PwaLaravel\Events;
+namespace SlFomin\PwaLaravel\Core\Events;
 
-use SlFomin\PwaLaravel\Manifest\ManifestBuilder;
+use SlFomin\PwaLaravel\Core\Manifest\ManifestBuilder;
 
 final class ManifestPublished
 {

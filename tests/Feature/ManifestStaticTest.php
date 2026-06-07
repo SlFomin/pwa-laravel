@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
+use SlFomin\PwaLaravel\Core\Manifest\ManifestBuilder;
 use SlFomin\PwaLaravel\Manifest\Drivers\StaticManifestDriver;
-use SlFomin\PwaLaravel\Manifest\ManifestBuilder;
 
 beforeEach(function (): void {
     config([

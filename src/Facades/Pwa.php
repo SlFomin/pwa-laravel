@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace SlFomin\PwaLaravel\Facades;
 
 use Illuminate\Support\Facades\Facade;
-use SlFomin\PwaLaravel\Manifest\ManifestBuilder;
+use SlFomin\PwaLaravel\Core\Manifest\ManifestBuilder;
 use SlFomin\PwaLaravel\PwaManager;
 use SlFomin\PwaLaravel\ServiceWorker\WorkerManager;
 

@@ -3,8 +3,8 @@
 declare(strict_types=1);
 
 use Illuminate\Support\Facades\Event;
-use SlFomin\PwaLaravel\Events\IconsGenerated;
-use SlFomin\PwaLaravel\Events\ManifestPublished;
+use SlFomin\PwaLaravel\Core\Events\IconsGenerated;
+use SlFomin\PwaLaravel\Core\Events\ManifestPublished;
 use SlFomin\PwaLaravel\Events\ManifestResolved;
 use SlFomin\PwaLaravel\Events\ManifestResolving;
 use SlFomin\PwaLaravel\Events\PwaEvents;

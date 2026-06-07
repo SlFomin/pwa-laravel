@@ -6,8 +6,8 @@ namespace SlFomin\PwaLaravel\Console;
 
 use Illuminate\Console\Command;
 use Illuminate\Contracts\Events\Dispatcher;
-use SlFomin\PwaLaravel\Events\ManifestPublished;
-use SlFomin\PwaLaravel\Manifest\ManifestBuilder;
+use SlFomin\PwaLaravel\Core\Events\ManifestPublished;
+use SlFomin\PwaLaravel\Core\Manifest\ManifestBuilder;
 use Throwable;
 
 final class PublishManifestCommand extends Command

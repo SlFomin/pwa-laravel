@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace SlFomin\PwaLaravel\Contracts;
 
 use Illuminate\Http\Request;
-use SlFomin\PwaLaravel\Manifest\ManifestBuilder;
+use SlFomin\PwaLaravel\Core\Manifest\ManifestBuilder;
 
 interface ManifestResolver
 {

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace SlFomin\PwaLaravel\ServiceWorker\Strategies;
 
-use SlFomin\PwaLaravel\Contracts\ServiceWorkerStrategy;
+use SlFomin\PwaLaravel\Core\Contracts\ServiceWorkerStrategy;
 
 final class GenerateSWStrategy implements ServiceWorkerStrategy
 {

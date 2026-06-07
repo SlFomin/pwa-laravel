@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace SlFomin\PwaLaravel\Manifest;
+namespace SlFomin\PwaLaravel\Core\Manifest;
 
 use JsonSerializable;
 use SlFomin\PwaLaravel\Core\Exceptions\InvalidManifestException;

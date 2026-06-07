@@ -8,8 +8,8 @@ use Illuminate\Contracts\Cache\Factory as CacheFactory;
 use Illuminate\Http\Request;
 use SlFomin\PwaLaravel\Contracts\ManifestDriver;
 use SlFomin\PwaLaravel\Contracts\ManifestResolver;
+use SlFomin\PwaLaravel\Core\Manifest\ManifestBuilder;
 use SlFomin\PwaLaravel\Core\Shortcuts\ShortcutDiscoverer;
-use SlFomin\PwaLaravel\Manifest\ManifestBuilder;
 
 final class DynamicManifestDriver implements ManifestDriver
 {

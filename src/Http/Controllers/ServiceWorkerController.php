@@ -7,7 +7,7 @@ namespace SlFomin\PwaLaravel\Http\Controllers;
 use Illuminate\Contracts\Events\Dispatcher;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
-use SlFomin\PwaLaravel\Contracts\ServiceWorkerStrategy;
+use SlFomin\PwaLaravel\Core\Contracts\ServiceWorkerStrategy;
 use SlFomin\PwaLaravel\Events\ServiceWorkerRequested;
 
 final class ServiceWorkerController

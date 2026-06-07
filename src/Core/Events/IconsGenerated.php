@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace SlFomin\PwaLaravel\Events;
+namespace SlFomin\PwaLaravel\Core\Events;
 
 final class IconsGenerated
 {

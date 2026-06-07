@@ -6,8 +6,8 @@ namespace SlFomin\PwaLaravel\Console;
 
 use Illuminate\Console\Command;
 use Illuminate\Contracts\Events\Dispatcher;
-use SlFomin\PwaLaravel\Contracts\IconGenerator;
-use SlFomin\PwaLaravel\Events\IconsGenerated;
+use SlFomin\PwaLaravel\Core\Contracts\IconGenerator;
+use SlFomin\PwaLaravel\Core\Events\IconsGenerated;
 use Throwable;
 
 final class GenerateIconsCommand extends Command
