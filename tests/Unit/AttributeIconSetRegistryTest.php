@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 use SlFomin\PwaLaravel\Core\Exceptions\AmbiguousIconSetException;
 use SlFomin\PwaLaravel\Core\Exceptions\IconSetNotFoundException;
-use SlFomin\PwaLaravel\Shortcuts\AttributeIconSetRegistry;
+use SlFomin\PwaLaravel\Core\Shortcuts\AttributeIconSetRegistry;
 use SlFomin\PwaLaravel\Tests\Fixtures\AmbiguousIconSetController;
 use SlFomin\PwaLaravel\Tests\Fixtures\IconSetTestController;
 

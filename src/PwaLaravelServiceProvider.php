@@ -25,6 +25,8 @@ use SlFomin\PwaLaravel\Core\Exceptions\IconSetNotFoundException;
 use SlFomin\PwaLaravel\Core\Exceptions\InvalidManifestException;
 use SlFomin\PwaLaravel\Core\Exceptions\PwaException;
 use SlFomin\PwaLaravel\Core\Manifest\ManifestBuilder;
+use SlFomin\PwaLaravel\Core\Shortcuts\AttributeIconSetRegistry;
+use SlFomin\PwaLaravel\Core\Shortcuts\CompositeIconSetRegistry;
 use SlFomin\PwaLaravel\Core\Shortcuts\DefaultIconResolver;
 use SlFomin\PwaLaravel\Core\Shortcuts\FilesystemIconMetadataProbe;
 use SlFomin\PwaLaravel\Core\Shortcuts\IconMetadataProbe;
@@ -43,9 +45,7 @@ use SlFomin\PwaLaravel\ServiceWorker\Strategies\GenerateSWStrategy;
 use SlFomin\PwaLaravel\ServiceWorker\Strategies\InjectManifestStrategy;
 use SlFomin\PwaLaravel\ServiceWorker\ViteManifestBridge;
 use SlFomin\PwaLaravel\ServiceWorker\WorkerManager;
-use SlFomin\PwaLaravel\Shortcuts\AttributeIconSetRegistry;
 use SlFomin\PwaLaravel\Shortcuts\CachedDiscoverer;
-use SlFomin\PwaLaravel\Shortcuts\CompositeIconSetRegistry;
 use SlFomin\PwaLaravel\Shortcuts\ConfigIconSetRegistry;
 use SlFomin\PwaLaravel\Shortcuts\RouteAttributeDiscoverer;
 use Spatie\LaravelPackageTools\Commands\InstallCommand;
@@ -76,6 +76,8 @@ class PwaLaravelServiceProvider extends PackageServiceProvider
         'SlFomin\\PwaLaravel\\Contracts\\ServiceWorkerStrategy' => ServiceWorkerStrategy::class,
         'SlFomin\\PwaLaravel\\Events\\IconsGenerated' => IconsGenerated::class,
         'SlFomin\\PwaLaravel\\Events\\ManifestPublished' => ManifestPublished::class,
+        'SlFomin\\PwaLaravel\\Shortcuts\\AttributeIconSetRegistry' => AttributeIconSetRegistry::class,
+        'SlFomin\\PwaLaravel\\Shortcuts\\CompositeIconSetRegistry' => CompositeIconSetRegistry::class,
     ];
 
     public function registeringPackage(): void
