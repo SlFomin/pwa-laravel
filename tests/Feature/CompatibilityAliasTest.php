@@ -14,6 +14,8 @@ use SlFomin\PwaLaravel\Core\Exceptions\IconSetNotFoundException;
 use SlFomin\PwaLaravel\Core\Exceptions\InvalidManifestException;
 use SlFomin\PwaLaravel\Core\Exceptions\PwaException;
 use SlFomin\PwaLaravel\Core\Manifest\ManifestBuilder;
+use SlFomin\PwaLaravel\Core\Shortcuts\AttributeIconSetRegistry;
+use SlFomin\PwaLaravel\Core\Shortcuts\CompositeIconSetRegistry;
 
 it('keeps legacy FQCNs working as aliases to their Core classes', function (string $legacy, string $canonical): void {
     expect(class_exists($legacy) || interface_exists($legacy))->toBeTrue("Legacy alias {$legacy} should resolve");
@@ -31,4 +33,6 @@ it('keeps legacy FQCNs working as aliases to their Core classes', function (stri
     'ServiceWorkerStrategy' => ['SlFomin\PwaLaravel\Contracts\ServiceWorkerStrategy', ServiceWorkerStrategy::class],
     'IconsGenerated' => ['SlFomin\PwaLaravel\Events\IconsGenerated', IconsGenerated::class],
     'ManifestPublished' => ['SlFomin\PwaLaravel\Events\ManifestPublished', ManifestPublished::class],
+    'AttributeIconSetRegistry' => ['SlFomin\PwaLaravel\Shortcuts\AttributeIconSetRegistry', AttributeIconSetRegistry::class],
+    'CompositeIconSetRegistry' => ['SlFomin\PwaLaravel\Shortcuts\CompositeIconSetRegistry', CompositeIconSetRegistry::class],
 ]);
