@@ -2,12 +2,16 @@
 
 declare(strict_types=1);
 
-namespace SlFomin\PwaLaravel\ServiceWorker;
+namespace SlFomin\PwaLaravel\Core\ServiceWorker;
 
 final class ViteManifestBridge
 {
     /** @var array<string, array<string, mixed>>|null */
     protected ?array $manifest = null;
+
+    public function __construct(
+        protected readonly ViteConfig $config,
+    ) {}
 
     /**
      * @return array<string, array<string, mixed>>
@@ -18,7 +22,7 @@ final class ViteManifestBridge
             return $this->manifest;
         }
 
-        $path = config('pwa.vite.manifest_path');
+        $path = $this->config->manifestPath;
         if (! is_string($path) || ! file_exists($path)) {
             return $this->manifest = [];
         }
@@ -40,14 +44,14 @@ final class ViteManifestBridge
             return null;
         }
 
-        $base = rtrim(config('pwa.vite.base_url', '/build/'), '/');
+        $base = rtrim($this->config->baseUrl, '/');
 
         return "{$base}/{$manifest[$entry]['file']}";
     }
 
     public function exists(): bool
     {
-        $path = config('pwa.vite.manifest_path');
+        $path = $this->config->manifestPath;
 
         return is_string($path) && file_exists($path);
     }

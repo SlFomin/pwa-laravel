@@ -8,9 +8,9 @@ use Illuminate\Contracts\Events\Dispatcher;
 use Illuminate\Http\Request;
 use SlFomin\PwaLaravel\Contracts\ManifestDriver;
 use SlFomin\PwaLaravel\Core\Manifest\ManifestBuilder;
+use SlFomin\PwaLaravel\Core\ServiceWorker\WorkerManager;
 use SlFomin\PwaLaravel\Events\ManifestResolved;
 use SlFomin\PwaLaravel\Events\ManifestResolving;
-use SlFomin\PwaLaravel\ServiceWorker\WorkerManager;
 
 final class PwaManager
 {

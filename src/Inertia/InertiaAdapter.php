@@ -6,7 +6,7 @@ namespace SlFomin\PwaLaravel\Inertia;
 
 use Inertia\Inertia;
 use SlFomin\PwaLaravel\Contracts\ManifestDriver;
-use SlFomin\PwaLaravel\ServiceWorker\WorkerManager;
+use SlFomin\PwaLaravel\Core\ServiceWorker\WorkerManager;
 
 final class InertiaAdapter
 {

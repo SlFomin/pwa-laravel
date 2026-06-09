@@ -6,8 +6,8 @@ namespace SlFomin\PwaLaravel\Facades;
 
 use Illuminate\Support\Facades\Facade;
 use SlFomin\PwaLaravel\Core\Manifest\ManifestBuilder;
+use SlFomin\PwaLaravel\Core\ServiceWorker\WorkerManager;
 use SlFomin\PwaLaravel\PwaManager;
-use SlFomin\PwaLaravel\ServiceWorker\WorkerManager;
 
 /**
  * @method static ManifestBuilder manifest(?\Illuminate\Http\Request $request = null)

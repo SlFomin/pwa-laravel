@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 use SlFomin\PwaLaravel\Contracts\ManifestDriver;
-use SlFomin\PwaLaravel\ServiceWorker\WorkerManager;
+use SlFomin\PwaLaravel\Core\ServiceWorker\WorkerManager;
 
 it('renders pwa meta directive', function (): void {
     config([

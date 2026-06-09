@@ -25,6 +25,12 @@ use SlFomin\PwaLaravel\Core\Exceptions\IconSetNotFoundException;
 use SlFomin\PwaLaravel\Core\Exceptions\InvalidManifestException;
 use SlFomin\PwaLaravel\Core\Exceptions\PwaException;
 use SlFomin\PwaLaravel\Core\Manifest\ManifestBuilder;
+use SlFomin\PwaLaravel\Core\ServiceWorker\ServiceWorkerConfig;
+use SlFomin\PwaLaravel\Core\ServiceWorker\Strategies\GenerateSWStrategy;
+use SlFomin\PwaLaravel\Core\ServiceWorker\Strategies\InjectManifestStrategy;
+use SlFomin\PwaLaravel\Core\ServiceWorker\ViteConfig;
+use SlFomin\PwaLaravel\Core\ServiceWorker\ViteManifestBridge;
+use SlFomin\PwaLaravel\Core\ServiceWorker\WorkerManager;
 use SlFomin\PwaLaravel\Core\Shortcuts\AttributeIconSetRegistry;
 use SlFomin\PwaLaravel\Core\Shortcuts\CompositeIconSetRegistry;
 use SlFomin\PwaLaravel\Core\Shortcuts\DefaultIconResolver;
@@ -41,10 +47,6 @@ use SlFomin\PwaLaravel\Manifest\Drivers\DynamicManifestDriver;
 use SlFomin\PwaLaravel\Manifest\Drivers\StaticManifestDriver;
 use SlFomin\PwaLaravel\Manifest\IconProcessor;
 use SlFomin\PwaLaravel\Manifest\Resolvers\DefaultManifestResolver;
-use SlFomin\PwaLaravel\ServiceWorker\Strategies\GenerateSWStrategy;
-use SlFomin\PwaLaravel\ServiceWorker\Strategies\InjectManifestStrategy;
-use SlFomin\PwaLaravel\ServiceWorker\ViteManifestBridge;
-use SlFomin\PwaLaravel\ServiceWorker\WorkerManager;
 use SlFomin\PwaLaravel\Shortcuts\CachedDiscoverer;
 use SlFomin\PwaLaravel\Shortcuts\ConfigIconSetRegistry;
 use SlFomin\PwaLaravel\Shortcuts\RouteAttributeDiscoverer;
@@ -78,6 +80,10 @@ class PwaLaravelServiceProvider extends PackageServiceProvider
         'SlFomin\\PwaLaravel\\Events\\ManifestPublished' => ManifestPublished::class,
         'SlFomin\\PwaLaravel\\Shortcuts\\AttributeIconSetRegistry' => AttributeIconSetRegistry::class,
         'SlFomin\\PwaLaravel\\Shortcuts\\CompositeIconSetRegistry' => CompositeIconSetRegistry::class,
+        'SlFomin\\PwaLaravel\\ServiceWorker\\WorkerManager' => WorkerManager::class,
+        'SlFomin\\PwaLaravel\\ServiceWorker\\ViteManifestBridge' => ViteManifestBridge::class,
+        'SlFomin\\PwaLaravel\\ServiceWorker\\Strategies\\GenerateSWStrategy' => GenerateSWStrategy::class,
+        'SlFomin\\PwaLaravel\\ServiceWorker\\Strategies\\InjectManifestStrategy' => InjectManifestStrategy::class,
     ];
 
     public function registeringPackage(): void
@@ -116,8 +122,27 @@ class PwaLaravelServiceProvider extends PackageServiceProvider
 
     public function packageRegistered(): void
     {
-        $this->app->singleton(WorkerManager::class);
-        $this->app->singleton(ViteManifestBridge::class);
+        $this->app->bind(ServiceWorkerConfig::class, fn ($app): ServiceWorkerConfig => new ServiceWorkerConfig(
+            url: (string) config('pwa.service_worker.url', '/sw.js'),
+            scope: (string) config('pwa.service_worker.scope', '/'),
+            registerType: (string) config('pwa.service_worker.register_type', 'autoUpdate'),
+            autoRegister: (bool) config('pwa.service_worker.auto_register', true),
+            devEnabled: (bool) config('pwa.service_worker.dev_enabled', false),
+            publicPath: (string) $app['path.public'],
+        ));
+
+        $this->app->bind(ViteConfig::class, function (): ViteConfig {
+            $manifestPath = config('pwa.vite.manifest_path');
+
+            return new ViteConfig(
+                manifestPath: is_string($manifestPath) ? $manifestPath : null,
+                baseUrl: (string) config('pwa.vite.base_url', '/build/'),
+                buildPath: (string) config('pwa.vite.build_path', public_path('build')),
+            );
+        });
+
+        $this->app->bind(WorkerManager::class);
+        $this->app->bind(ViteManifestBridge::class);
         $this->app->singleton(PwaManager::class);
 
         $this->app->bind(IconGenerator::class, IconProcessor::class);

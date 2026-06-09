@@ -2,42 +2,44 @@
 
 declare(strict_types=1);
 
-namespace SlFomin\PwaLaravel\ServiceWorker;
+namespace SlFomin\PwaLaravel\Core\ServiceWorker;
 
 final class WorkerManager
 {
     public function __construct(
+        protected readonly ServiceWorkerConfig $config,
         protected readonly ViteManifestBridge $vite,
     ) {}
 
     public function registrationUrl(): string
     {
-        return config('pwa.service_worker.url', '/sw.js');
+        return $this->config->url;
     }
 
     public function scope(): string
     {
-        return config('pwa.service_worker.scope', '/');
+        return $this->config->scope;
     }
 
     public function registerType(): string
     {
-        return config('pwa.service_worker.register_type', 'autoUpdate');
+        return $this->config->registerType;
     }
 
     public function isAutoRegister(): bool
     {
-        return (bool) config('pwa.service_worker.auto_register', true);
+        return $this->config->autoRegister;
     }
 
     public function shouldRegisterInDev(): bool
     {
-        return (bool) config('pwa.service_worker.dev_enabled', false);
+        return $this->config->devEnabled;
     }
 
     public function isAvailable(): bool
     {
-        return $this->vite->exists() || file_exists(public_path(ltrim($this->registrationUrl(), '/')));
+        return $this->vite->exists()
+            || file_exists(rtrim($this->config->publicPath, '/').'/'.ltrim($this->registrationUrl(), '/'));
     }
 
     public function registrationScript(): string

@@ -3,9 +3,11 @@
 declare(strict_types=1);
 
 use SlFomin\PwaLaravel\Core\Contracts\ServiceWorkerStrategy;
-use SlFomin\PwaLaravel\ServiceWorker\Strategies\GenerateSWStrategy;
-use SlFomin\PwaLaravel\ServiceWorker\Strategies\InjectManifestStrategy;
-use SlFomin\PwaLaravel\ServiceWorker\WorkerManager;
+use SlFomin\PwaLaravel\Core\ServiceWorker\ServiceWorkerConfig;
+use SlFomin\PwaLaravel\Core\ServiceWorker\Strategies\GenerateSWStrategy;
+use SlFomin\PwaLaravel\Core\ServiceWorker\Strategies\InjectManifestStrategy;
+use SlFomin\PwaLaravel\Core\ServiceWorker\ViteConfig;
+use SlFomin\PwaLaravel\Core\ServiceWorker\WorkerManager;
 
 // --- WorkerManager ---
 
@@ -92,34 +94,30 @@ it('WorkerManager registrationScript contains SKIP_WAITING for autoUpdate', func
 
 // --- Strategies ---
 
-it('GenerateSWStrategy returns correct url from config', function (): void {
-    config(['pwa.service_worker.url' => '/my-sw.js']);
-
-    $strategy = new GenerateSWStrategy;
+it('GenerateSWStrategy returns configured url', function (): void {
+    $strategy = new GenerateSWStrategy(new ServiceWorkerConfig(url: '/my-sw.js'), new ViteConfig);
     expect($strategy->url())->toBe('/my-sw.js');
 });
 
 it('GenerateSWStrategy viteOptions has generateSW strategy', function (): void {
-    $strategy = new GenerateSWStrategy;
+    $strategy = new GenerateSWStrategy(new ServiceWorkerConfig, new ViteConfig);
     $opts = $strategy->viteOptions();
     expect($opts['strategies'])->toBe('generateSW');
 });
 
 it('GenerateSWStrategy viteOptions filename strips leading slash', function (): void {
-    config(['pwa.service_worker.url' => '/sw.js']);
-
-    $strategy = new GenerateSWStrategy;
+    $strategy = new GenerateSWStrategy(new ServiceWorkerConfig(url: '/sw.js'), new ViteConfig);
     expect($strategy->viteOptions()['filename'])->toBe('sw.js');
 });
 
 it('InjectManifestStrategy viteOptions has injectManifest strategy', function (): void {
-    $strategy = new InjectManifestStrategy;
+    $strategy = new InjectManifestStrategy(new ServiceWorkerConfig, new ViteConfig);
     $opts = $strategy->viteOptions();
     expect($opts['strategies'])->toBe('injectManifest');
 });
 
 it('InjectManifestStrategy viteOptions contains srcDir', function (): void {
-    $strategy = new InjectManifestStrategy;
+    $strategy = new InjectManifestStrategy(new ServiceWorkerConfig, new ViteConfig);
     expect($strategy->viteOptions())->toHaveKey('srcDir');
 });
 

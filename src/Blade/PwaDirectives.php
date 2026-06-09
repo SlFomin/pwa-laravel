@@ -27,7 +27,7 @@ final class PwaDirectives
             return <<<'PHP'
                 <?php
                     echo view('pwa::directives.sw-register', [
-                        'worker' => app(\SlFomin\PwaLaravel\ServiceWorker\WorkerManager::class),
+                        'worker' => app(\SlFomin\PwaLaravel\Core\ServiceWorker\WorkerManager::class),
                     ])->render();
                 ?>
                 PHP;
