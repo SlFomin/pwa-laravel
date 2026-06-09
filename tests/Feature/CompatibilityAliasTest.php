@@ -14,6 +14,10 @@ use SlFomin\PwaLaravel\Core\Exceptions\IconSetNotFoundException;
 use SlFomin\PwaLaravel\Core\Exceptions\InvalidManifestException;
 use SlFomin\PwaLaravel\Core\Exceptions\PwaException;
 use SlFomin\PwaLaravel\Core\Manifest\ManifestBuilder;
+use SlFomin\PwaLaravel\Core\ServiceWorker\Strategies\GenerateSWStrategy;
+use SlFomin\PwaLaravel\Core\ServiceWorker\Strategies\InjectManifestStrategy;
+use SlFomin\PwaLaravel\Core\ServiceWorker\ViteManifestBridge;
+use SlFomin\PwaLaravel\Core\ServiceWorker\WorkerManager;
 use SlFomin\PwaLaravel\Core\Shortcuts\AttributeIconSetRegistry;
 use SlFomin\PwaLaravel\Core\Shortcuts\CompositeIconSetRegistry;
 
@@ -35,4 +39,8 @@ it('keeps legacy FQCNs working as aliases to their Core classes', function (stri
     'ManifestPublished' => ['SlFomin\PwaLaravel\Events\ManifestPublished', ManifestPublished::class],
     'AttributeIconSetRegistry' => ['SlFomin\PwaLaravel\Shortcuts\AttributeIconSetRegistry', AttributeIconSetRegistry::class],
     'CompositeIconSetRegistry' => ['SlFomin\PwaLaravel\Shortcuts\CompositeIconSetRegistry', CompositeIconSetRegistry::class],
+    'WorkerManager' => ['SlFomin\PwaLaravel\ServiceWorker\WorkerManager', WorkerManager::class],
+    'ViteManifestBridge' => ['SlFomin\PwaLaravel\ServiceWorker\ViteManifestBridge', ViteManifestBridge::class],
+    'GenerateSWStrategy' => ['SlFomin\PwaLaravel\ServiceWorker\Strategies\GenerateSWStrategy', GenerateSWStrategy::class],
+    'InjectManifestStrategy' => ['SlFomin\PwaLaravel\ServiceWorker\Strategies\InjectManifestStrategy', InjectManifestStrategy::class],
 ]);
