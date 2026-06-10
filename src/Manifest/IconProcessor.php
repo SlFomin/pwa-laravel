@@ -8,13 +8,15 @@ use Intervention\Image\Drivers\Gd\Driver as GdDriver;
 use Intervention\Image\ImageManager;
 use SlFomin\PwaLaravel\Core\Contracts\IconGenerator;
 use SlFomin\PwaLaravel\Core\Exceptions\IconGenerationException;
+use SlFomin\PwaLaravel\Core\Manifest\IconGenerationConfig;
 
 final class IconProcessor implements IconGenerator
 {
     protected readonly ImageManager $manager;
 
-    public function __construct()
-    {
+    public function __construct(
+        private readonly IconGenerationConfig $config,
+    ) {
         $this->manager = new ImageManager(new GdDriver);
     }
 
@@ -32,15 +34,15 @@ final class IconProcessor implements IconGenerator
 
         $icons = $this->generateStandard($sourcePath, $outputPath);
 
-        if ((bool) config('pwa.icons.generate_maskable', true)) {
+        if ($this->config->generateMaskable) {
             $icons = array_merge($icons, $this->generateMaskable($sourcePath, $outputPath));
         }
 
-        if ((bool) config('pwa.icons.generate_apple_touch', true)) {
+        if ($this->config->generateAppleTouch) {
             $this->generateAppleTouch($sourcePath, $outputPath);
         }
 
-        if ((bool) config('pwa.icons.generate_favicon', true)) {
+        if ($this->config->generateFavicon) {
             $this->generateFavicon($sourcePath, $outputPath);
         }
 
@@ -92,13 +94,11 @@ final class IconProcessor implements IconGenerator
      */
     private function generateStandard(string $sourcePath, string $outputPath): array
     {
-        /** @var list<int> $sizes */
-        $sizes = config('pwa.icons.sizes', [72, 96, 128, 144, 152, 192, 384, 512]);
-        $urlPrefix = rtrim((string) config('pwa.icons.output_url_prefix', '/icons'), '/');
-        $quality = (int) config('pwa.icons.quality', 90);
+        $urlPrefix = rtrim($this->config->outputUrlPrefix, '/');
+        $quality = $this->config->quality;
         $icons = [];
 
-        foreach ($sizes as $size) {
+        foreach ($this->config->sizes as $size) {
             $filename = "icon-{$size}x{$size}.png";
             $filepath = "{$outputPath}/{$filename}";
 
@@ -120,23 +120,20 @@ final class IconProcessor implements IconGenerator
      */
     private function generateMaskable(string $sourcePath, string $outputPath): array
     {
-        $padding = (float) config('pwa.icons.maskable_padding', 0.1);
-        $bgColor = config('pwa.icons.maskable_background')
-            ?? config('pwa.manifest.data.background_color', '#ffffff');
-        /** @var list<int> $sizes */
-        $sizes = config('pwa.icons.maskable_sizes', [192, 512]);
-        $urlPrefix = rtrim((string) config('pwa.icons.output_url_prefix', '/icons'), '/');
-        $quality = (int) config('pwa.icons.quality', 90);
+        $padding = $this->config->maskablePadding;
+        $bgColor = $this->config->maskableBackground;
+        $urlPrefix = rtrim($this->config->outputUrlPrefix, '/');
+        $quality = $this->config->quality;
         $icons = [];
 
-        foreach ($sizes as $size) {
+        foreach ($this->config->maskableSizes as $size) {
             $innerSize = (int) ($size * (1.0 - 2.0 * $padding));
             $offset = (int) (($size - $innerSize) / 2);
             $filename = "icon-maskable-{$size}x{$size}.png";
             $filepath = "{$outputPath}/{$filename}";
 
             $inner = $this->manager->read($sourcePath)->cover($innerSize, $innerSize);
-            $this->manager->create($size, $size)->fill((string) $bgColor)->place($inner, 'top-left', $offset, $offset)->save($filepath, $quality);
+            $this->manager->create($size, $size)->fill($bgColor)->place($inner, 'top-left', $offset, $offset)->save($filepath, $quality);
 
             $icons[] = [
                 'src' => "{$urlPrefix}/{$filename}",
@@ -151,17 +148,15 @@ final class IconProcessor implements IconGenerator
 
     private function generateAppleTouch(string $sourcePath, string $outputPath): void
     {
-        $size = (int) config('pwa.icons.apple_touch_size', 180);
-        $quality = (int) config('pwa.icons.quality', 90);
+        $size = $this->config->appleTouchSize;
+        $quality = $this->config->quality;
         $this->manager->read($sourcePath)->cover($size, $size)->save("{$outputPath}/apple-touch-icon.png", $quality);
     }
 
     private function generateFavicon(string $sourcePath, string $outputPath): void
     {
-        /** @var list<int> $sizes */
-        $sizes = config('pwa.icons.favicon_sizes', [16, 32]);
-        $quality = (int) config('pwa.icons.quality', 90);
-        foreach ($sizes as $size) {
+        $quality = $this->config->quality;
+        foreach ($this->config->faviconSizes as $size) {
             $this->manager->read($sourcePath)->cover($size, $size)->save("{$outputPath}/favicon-{$size}x{$size}.png", $quality);
         }
     }

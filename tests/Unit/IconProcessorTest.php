@@ -45,41 +45,41 @@ afterEach(function (): void {
 // --- validateSource ---
 
 it('validateSource passes for valid 512x512 PNG', function (): void {
-    $processor = new IconProcessor;
+    $processor = app(IconProcessor::class);
     expect(fn () => $processor->validateSource(ICON_512))->not->toThrow(IconGenerationException::class);
 });
 
 it('validateSource throws when file does not exist', function (): void {
-    $processor = new IconProcessor;
+    $processor = app(IconProcessor::class);
     $processor->validateSource('/nonexistent/icon.png');
 })->throws(IconGenerationException::class, 'Source icon not found');
 
 it('validateSource throws when image is too small', function (): void {
-    $processor = new IconProcessor;
+    $processor = app(IconProcessor::class);
     $processor->validateSource(ICON_TOO_SMALL);
 })->throws(IconGenerationException::class, '512×512');
 
 it('validateSource throws when image is not square', function (): void {
-    $processor = new IconProcessor;
+    $processor = app(IconProcessor::class);
     $processor->validateSource(ICON_NONSQUARE);
 })->throws(IconGenerationException::class, 'square');
 
 it('validateSource throws for unsupported image format', function (): void {
-    $processor = new IconProcessor;
+    $processor = app(IconProcessor::class);
     $processor->validateSource(ICON_UNSUPPORTED);
 })->throws(IconGenerationException::class, 'Unsupported image format');
 
 // --- generate: output files ---
 
 it('generate creates output directory when it does not exist', function (): void {
-    $processor = new IconProcessor;
+    $processor = app(IconProcessor::class);
     $processor->generate(ICON_512, $this->outputDir);
 
     expect(is_dir($this->outputDir))->toBeTrue();
 });
 
 it('generate creates standard icons for each configured size', function (): void {
-    $processor = new IconProcessor;
+    $processor = app(IconProcessor::class);
     $processor->generate(ICON_512, $this->outputDir);
 
     expect(file_exists("{$this->outputDir}/icon-72x72.png"))->toBeTrue()
@@ -87,21 +87,21 @@ it('generate creates standard icons for each configured size', function (): void
 });
 
 it('generate creates maskable icons', function (): void {
-    $processor = new IconProcessor;
+    $processor = app(IconProcessor::class);
     $processor->generate(ICON_512, $this->outputDir);
 
     expect(file_exists("{$this->outputDir}/icon-maskable-192x192.png"))->toBeTrue();
 });
 
 it('generate creates apple-touch-icon', function (): void {
-    $processor = new IconProcessor;
+    $processor = app(IconProcessor::class);
     $processor->generate(ICON_512, $this->outputDir);
 
     expect(file_exists("{$this->outputDir}/apple-touch-icon.png"))->toBeTrue();
 });
 
 it('generate creates favicons for each configured size', function (): void {
-    $processor = new IconProcessor;
+    $processor = app(IconProcessor::class);
     $processor->generate(ICON_512, $this->outputDir);
 
     expect(file_exists("{$this->outputDir}/favicon-16x16.png"))->toBeTrue()
@@ -109,7 +109,7 @@ it('generate creates favicons for each configured size', function (): void {
 });
 
 it('generate returns icon list with correct structure', function (): void {
-    $processor = new IconProcessor;
+    $processor = app(IconProcessor::class);
     $icons = $processor->generate(ICON_512, $this->outputDir);
 
     expect($icons)->toBeArray()->not->toBeEmpty();
@@ -121,7 +121,7 @@ it('generate returns icon list with correct structure', function (): void {
 });
 
 it('generate returns any-purpose icons for standard sizes', function (): void {
-    $processor = new IconProcessor;
+    $processor = app(IconProcessor::class);
     $icons = $processor->generate(ICON_512, $this->outputDir);
 
     $anyIcons = array_filter($icons, fn (array $i): bool => $i['purpose'] === 'any');
@@ -129,7 +129,7 @@ it('generate returns any-purpose icons for standard sizes', function (): void {
 });
 
 it('generate returns maskable-purpose icons for maskable sizes', function (): void {
-    $processor = new IconProcessor;
+    $processor = app(IconProcessor::class);
     $icons = $processor->generate(ICON_512, $this->outputDir);
 
     $maskable = array_filter($icons, fn (array $i): bool => $i['purpose'] === 'maskable');
@@ -139,7 +139,7 @@ it('generate returns maskable-purpose icons for maskable sizes', function (): vo
 it('generate skips maskable when disabled in config', function (): void {
     config(['pwa.icons.generate_maskable' => false]);
 
-    $processor = new IconProcessor;
+    $processor = app(IconProcessor::class);
     $icons = $processor->generate(ICON_512, $this->outputDir);
 
     $maskable = array_filter($icons, fn (array $i): bool => $i['purpose'] === 'maskable');
@@ -150,7 +150,7 @@ it('generate skips maskable when disabled in config', function (): void {
 it('generate skips apple-touch when disabled in config', function (): void {
     config(['pwa.icons.generate_apple_touch' => false]);
 
-    $processor = new IconProcessor;
+    $processor = app(IconProcessor::class);
     $processor->generate(ICON_512, $this->outputDir);
 
     expect(file_exists("{$this->outputDir}/apple-touch-icon.png"))->toBeFalse();
@@ -159,14 +159,14 @@ it('generate skips apple-touch when disabled in config', function (): void {
 it('generate skips favicon when disabled in config', function (): void {
     config(['pwa.icons.generate_favicon' => false]);
 
-    $processor = new IconProcessor;
+    $processor = app(IconProcessor::class);
     $processor->generate(ICON_512, $this->outputDir);
 
     expect(file_exists("{$this->outputDir}/favicon-16x16.png"))->toBeFalse();
 });
 
 it('generated icon files are valid PNG images', function (): void {
-    $processor = new IconProcessor;
+    $processor = app(IconProcessor::class);
     $processor->generate(ICON_512, $this->outputDir);
 
     $info = getimagesize("{$this->outputDir}/icon-192x192.png");
@@ -177,7 +177,7 @@ it('generated icon files are valid PNG images', function (): void {
 });
 
 it('generated maskable icon has correct dimensions', function (): void {
-    $processor = new IconProcessor;
+    $processor = app(IconProcessor::class);
     $processor->generate(ICON_512, $this->outputDir);
 
     $info = getimagesize("{$this->outputDir}/icon-maskable-192x192.png");
@@ -187,14 +187,14 @@ it('generated maskable icon has correct dimensions', function (): void {
 });
 
 it('generate throws when source is invalid', function (): void {
-    $processor = new IconProcessor;
+    $processor = app(IconProcessor::class);
     $processor->generate(ICON_TOO_SMALL, $this->outputDir);
 })->throws(IconGenerationException::class);
 
 it('icon src url uses configured output_url_prefix', function (): void {
     config(['pwa.icons.output_url_prefix' => '/pwa-icons']);
 
-    $processor = new IconProcessor;
+    $processor = app(IconProcessor::class);
     $icons = $processor->generate(ICON_512, $this->outputDir);
 
     $first = reset($icons);

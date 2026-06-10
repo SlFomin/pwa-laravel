@@ -24,6 +24,7 @@ use SlFomin\PwaLaravel\Core\Exceptions\IconGenerationException;
 use SlFomin\PwaLaravel\Core\Exceptions\IconSetNotFoundException;
 use SlFomin\PwaLaravel\Core\Exceptions\InvalidManifestException;
 use SlFomin\PwaLaravel\Core\Exceptions\PwaException;
+use SlFomin\PwaLaravel\Core\Manifest\IconGenerationConfig;
 use SlFomin\PwaLaravel\Core\Manifest\ManifestBuilder;
 use SlFomin\PwaLaravel\Core\ServiceWorker\ServiceWorkerConfig;
 use SlFomin\PwaLaravel\Core\ServiceWorker\Strategies\GenerateSWStrategy;
@@ -144,6 +145,20 @@ class PwaLaravelServiceProvider extends PackageServiceProvider
         $this->app->bind(WorkerManager::class);
         $this->app->bind(ViteManifestBridge::class);
         $this->app->singleton(PwaManager::class);
+
+        $this->app->bind(IconGenerationConfig::class, fn (): IconGenerationConfig => new IconGenerationConfig(
+            sizes: array_values(array_map('intval', (array) config('pwa.icons.sizes', [72, 96, 128, 144, 152, 192, 384, 512]))),
+            generateMaskable: (bool) config('pwa.icons.generate_maskable', true),
+            maskableSizes: array_values(array_map('intval', (array) config('pwa.icons.maskable_sizes', [192, 512]))),
+            maskablePadding: (float) config('pwa.icons.maskable_padding', 0.1),
+            maskableBackground: (string) (config('pwa.icons.maskable_background') ?? config('pwa.manifest.data.background_color', '#ffffff')),
+            generateAppleTouch: (bool) config('pwa.icons.generate_apple_touch', true),
+            appleTouchSize: (int) config('pwa.icons.apple_touch_size', 180),
+            generateFavicon: (bool) config('pwa.icons.generate_favicon', true),
+            faviconSizes: array_values(array_map('intval', (array) config('pwa.icons.favicon_sizes', [16, 32]))),
+            quality: (int) config('pwa.icons.quality', 90),
+            outputUrlPrefix: (string) config('pwa.icons.output_url_prefix', '/icons'),
+        ));
 
         $this->app->bind(IconGenerator::class, IconProcessor::class);
 
