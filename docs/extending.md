@@ -29,7 +29,7 @@ $this->app->bind(ManifestDriver::class, MyManifestDriver::class);
 ```php
 use Illuminate\Http\Request;
 use SlFomin\PwaLaravel\Contracts\ManifestDriver;
-use SlFomin\PwaLaravel\Manifest\ManifestBuilder;
+use SlFomin\PwaLaravel\Core\Manifest\ManifestBuilder;
 
 final class MyManifestDriver implements ManifestDriver
 {
@@ -65,7 +65,7 @@ modified one. Use this when you only need to override fields, not the whole pipe
 ```php
 use Illuminate\Http\Request;
 use SlFomin\PwaLaravel\Contracts\ManifestResolver;
-use SlFomin\PwaLaravel\Manifest\ManifestBuilder;
+use SlFomin\PwaLaravel\Core\Manifest\ManifestBuilder;
 
 final class RoleManifestResolver implements ManifestResolver
 {
@@ -107,8 +107,8 @@ PWA_MANIFEST_DRIVER=dynamic
 Replace `intervention/image` with another library, or add WebP output:
 
 ```php
-use SlFomin\PwaLaravel\Contracts\IconGenerator;
-use SlFomin\PwaLaravel\Exceptions\IconGenerationException;
+use SlFomin\PwaLaravel\Core\Contracts\IconGenerator;
+use SlFomin\PwaLaravel\Core\Exceptions\IconGenerationException;
 
 final class ImagickIconGenerator implements IconGenerator
 {

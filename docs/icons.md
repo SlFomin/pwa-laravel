@@ -91,7 +91,7 @@ php artisan pwa:generate-icons --output=/var/www/html/public/pwa-icons
 Replace `IconProcessor` by binding your own implementation:
 
 ```php
-use SlFomin\PwaLaravel\Contracts\IconGenerator;
+use SlFomin\PwaLaravel\Core\Contracts\IconGenerator;
 
 $this->app->bind(IconGenerator::class, MyCustomIconGenerator::class);
 ```

@@ -86,8 +86,8 @@ PwaEvents::manifestResolved(function (ManifestResolved $event): void {
 Hook into the artisan commands to chain follow-up work:
 
 ```php
-use SlFomin\PwaLaravel\Events\IconsGenerated;
-use SlFomin\PwaLaravel\Events\ManifestPublished;
+use SlFomin\PwaLaravel\Core\Events\IconsGenerated;
+use SlFomin\PwaLaravel\Core\Events\ManifestPublished;
 
 PwaEvents::iconsGenerated(function (IconsGenerated $event): void {
     // e.g. upload to S3 / invalidate CDN

@@ -14,7 +14,7 @@ Place `#[PwaShortcut]` on any controller method that is mapped to a route.
 The shortcut URL is auto-derived from the route URI; the icon is optional.
 
 ```php
-use SlFomin\PwaLaravel\Attributes\PwaShortcut;
+use SlFomin\PwaLaravel\Core\Attributes\PwaShortcut;
 use SlFomin\PwaLaravel\Core\Shortcuts\ShortcutIcon;
 
 class AuthController
@@ -104,8 +104,8 @@ For icons used only within one controller, declare sets directly on the class wi
 This avoids polluting the global config with single-use definitions:
 
 ```php
-use SlFomin\PwaLaravel\Attributes\PwaIconSet;
-use SlFomin\PwaLaravel\Attributes\PwaShortcut;
+use SlFomin\PwaLaravel\Core\Attributes\PwaIconSet;
+use SlFomin\PwaLaravel\Core\Attributes\PwaShortcut;
 use SlFomin\PwaLaravel\Core\Shortcuts\ShortcutIcon;
 
 #[PwaIconSet(name: 'auth', icons: [
@@ -263,8 +263,10 @@ The shortcuts system is split into two layers:
 
 | Layer | Namespace | Responsibility |
 |---|---|---|
-| **Core** | `SlFomin\PwaLaravel\Core\Shortcuts` | Framework-agnostic DTOs (`Shortcut`, `ShortcutIcon`, `ShortcutCollection`), interfaces (`ShortcutDiscoverer`, `IconResolver`, `IconMetadataProbe`, `IconSetRegistry`), and default implementations |
-| **Laravel** | `SlFomin\PwaLaravel\Laravel\Shortcuts` | Route scanning (`RouteAttributeDiscoverer`), caching (`CachedDiscoverer`), icon-set registries (`ConfigIconSetRegistry`, `AttributeIconSetRegistry`, `CompositeIconSetRegistry`), Artisan commands, PHP attributes |
+| **Core** | `SlFomin\PwaLaravel\Core\Shortcuts` | Framework-agnostic DTOs (`Shortcut`, `ShortcutIcon`, `ShortcutCollection`), interfaces (`ShortcutDiscoverer`, `IconResolver`, `IconMetadataProbe`, `IconSetRegistry`), default implementations, and pure registries (`AttributeIconSetRegistry`, `CompositeIconSetRegistry`) |
+| **Laravel** | `SlFomin\PwaLaravel\Shortcuts` | Route scanning (`RouteAttributeDiscoverer`), caching (`CachedDiscoverer`), and the config-based registry (`ConfigIconSetRegistry`) |
+
+> PHP attributes (`#[PwaShortcut]`, `#[PwaIconSet]`) live in `SlFomin\PwaLaravel\Core\Attributes`; Artisan commands stay under `SlFomin\PwaLaravel\Console`. Legacy fully-qualified names (the pre-`Core\` namespaces) keep working via deprecated aliases registered by the service provider.
 
 `ShortcutDiscoverer` is bound in the container — inject it into your own classes
 to access the full discovered collection:

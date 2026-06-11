@@ -225,7 +225,7 @@ namespace App\Pwa;
 
 use Illuminate\Http\Request;
 use SlFomin\PwaLaravel\Contracts\ManifestResolver;
-use SlFomin\PwaLaravel\Manifest\ManifestBuilder;
+use SlFomin\PwaLaravel\Core\Manifest\ManifestBuilder;
 
 final class TenantManifestResolver implements ManifestResolver
 {
@@ -262,7 +262,7 @@ Shortcuts are quick-action entries shown in the OS context menu (long-press / ri
 Declare them with `#[PwaShortcut]` on any controller method that is mapped to a route:
 
 ```php
-use SlFomin\PwaLaravel\Attributes\PwaShortcut;
+use SlFomin\PwaLaravel\Core\Attributes\PwaShortcut;
 use SlFomin\PwaLaravel\Core\Shortcuts\ShortcutIcon;
 
 class AuthController

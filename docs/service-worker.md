@@ -130,7 +130,7 @@ Override headers in `config/pwa.php` under the `headers` key.
 manifest) and resolves hashed asset filenames:
 
 ```php
-use SlFomin\PwaLaravel\ServiceWorker\ViteManifestBridge;
+use SlFomin\PwaLaravel\Core\ServiceWorker\ViteManifestBridge;
 
 $bridge = app(ViteManifestBridge::class);
 $bridge->exists();              // bool — has Vite been built yet?
@@ -144,7 +144,7 @@ $bridge->asset('resources/js/app.js'); // '/build/app.abc123.js'
 `WorkerManager` exposes the SW configuration and generates the registration script:
 
 ```php
-use SlFomin\PwaLaravel\ServiceWorker\WorkerManager;
+use SlFomin\PwaLaravel\Core\ServiceWorker\WorkerManager;
 
 $worker = app(WorkerManager::class);
 

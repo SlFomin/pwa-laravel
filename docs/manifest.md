@@ -52,7 +52,7 @@ namespace App\Pwa;
 
 use Illuminate\Http\Request;
 use SlFomin\PwaLaravel\Contracts\ManifestResolver;
-use SlFomin\PwaLaravel\Manifest\ManifestBuilder;
+use SlFomin\PwaLaravel\Core\Manifest\ManifestBuilder;
 
 final class TenantManifestResolver implements ManifestResolver
 {
@@ -118,7 +118,7 @@ The `DynamicManifestDriver` automatically adds `crossorigin="use-credentials"` t
 `ManifestBuilder` is a fluent DTO that represents a Web App Manifest.
 
 ```php
-use SlFomin\PwaLaravel\Manifest\ManifestBuilder;
+use SlFomin\PwaLaravel\Core\Manifest\ManifestBuilder;
 
 $builder = ManifestBuilder::make()
     ->name('My App')
