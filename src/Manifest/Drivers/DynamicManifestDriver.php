@@ -13,17 +13,27 @@ use SlFomin\PwaLaravel\Core\Shortcuts\ShortcutDiscoverer;
 
 final class DynamicManifestDriver implements ManifestDriver
 {
+    /**
+     * @param  array<string, mixed>  $manifest  Секция manifest конкретного PWA (scope).
+     */
     public function __construct(
         protected readonly ManifestResolver $resolver,
         protected readonly CacheFactory $cacheFactory,
         protected readonly ShortcutDiscoverer $shortcuts,
+        protected readonly array $manifest = [],
+        protected readonly bool $shortcutsEnabled = true,
     ) {}
 
     public function resolve(Request $request): ManifestBuilder
     {
-        $default = ManifestBuilder::make(config('pwa.manifest.data', []));
+        /** @var array<string, mixed> $data */
+        $data = is_array($this->manifest['data'] ?? null) ? $this->manifest['data'] : [];
+        $default = ManifestBuilder::make($data);
 
-        if (! config('pwa.manifest.dynamic.cache', true)) {
+        /** @var array<string, mixed> $dynamic */
+        $dynamic = is_array($this->manifest['dynamic'] ?? null) ? $this->manifest['dynamic'] : [];
+
+        if (! (bool) ($dynamic['cache'] ?? true)) {
             return $this->injectShortcuts($this->resolver->resolve($request, $default));
         }
 
@@ -32,9 +42,9 @@ final class DynamicManifestDriver implements ManifestDriver
             return $this->injectShortcuts($this->resolver->resolve($request, $default));
         }
 
-        $fullKey = config('pwa.manifest.dynamic.cache_key_prefix', 'pwa.manifest.').$cacheKey;
-        $ttl = (int) config('pwa.manifest.dynamic.cache_ttl', 3600);
-        $store = config('pwa.manifest.dynamic.cache_store');
+        $fullKey = (string) ($dynamic['cache_key_prefix'] ?? 'pwa.manifest.').$cacheKey;
+        $ttl = (int) ($dynamic['cache_ttl'] ?? 3600);
+        $store = is_string($s = $dynamic['cache_store'] ?? null) ? $s : null;
 
         return $this->cacheFactory->store($store)->remember(
             $fullKey,
@@ -45,9 +55,14 @@ final class DynamicManifestDriver implements ManifestDriver
 
     public function url(Request $request): string
     {
-        return config('pwa.manifest.route', '/manifest.webmanifest');
+        $route = $this->manifest['route'] ?? '/manifest.webmanifest';
+
+        return is_string($route) ? $route : '/manifest.webmanifest';
     }
 
+    /**
+     * @return array<string, string>
+     */
     public function linkAttributes(Request $request): array
     {
         return [
@@ -59,7 +74,7 @@ final class DynamicManifestDriver implements ManifestDriver
 
     private function injectShortcuts(ManifestBuilder $builder): ManifestBuilder
     {
-        if (! config('pwa.shortcuts.enabled', true)) {
+        if (! $this->shortcutsEnabled) {
             return $builder;
         }
 

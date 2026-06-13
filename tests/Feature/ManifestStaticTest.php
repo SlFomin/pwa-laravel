@@ -25,7 +25,7 @@ beforeEach(function (): void {
 it('returns manifest from config when static file does not exist', function (): void {
     config(['pwa.manifest.static_path' => '/non/existent/manifest.webmanifest']);
 
-    $driver = new StaticManifestDriver;
+    $driver = app(StaticManifestDriver::class);
     $manifest = $driver->resolve(Request::create('/'));
 
     expect($manifest)->toBeInstanceOf(ManifestBuilder::class)
@@ -43,7 +43,7 @@ it('returns manifest from file when it exists', function (): void {
 
     config(['pwa.manifest.static_path' => $tmpFile]);
 
-    $driver = new StaticManifestDriver;
+    $driver = app(StaticManifestDriver::class);
     $manifest = $driver->resolve(Request::create('/'));
 
     expect($manifest->get('name'))->toBe('From File');
@@ -57,7 +57,7 @@ it('falls back to config when file contains invalid json', function (): void {
 
     config(['pwa.manifest.static_path' => $tmpFile]);
 
-    $driver = new StaticManifestDriver;
+    $driver = app(StaticManifestDriver::class);
     $manifest = $driver->resolve(Request::create('/'));
 
     expect($manifest->get('name'))->toBe('Test PWA');
@@ -72,7 +72,7 @@ it('logs warning when manifest file contains invalid json', function (): void {
     file_put_contents($tmpFile, 'not valid json {{{');
     config(['pwa.manifest.static_path' => $tmpFile]);
 
-    (new StaticManifestDriver)->resolve(Request::create('/'));
+    (app(StaticManifestDriver::class))->resolve(Request::create('/'));
 
     Log::shouldHaveReceived('warning')
         ->once()
@@ -82,14 +82,14 @@ it('logs warning when manifest file contains invalid json', function (): void {
 });
 
 it('returns correct manifest url', function (): void {
-    $driver = new StaticManifestDriver;
+    $driver = app(StaticManifestDriver::class);
     $url = $driver->url(Request::create('/'));
 
     expect($url)->toBe('/manifest.webmanifest');
 });
 
 it('returns correct link attributes for static driver', function (): void {
-    $driver = new StaticManifestDriver;
+    $driver = app(StaticManifestDriver::class);
     $attrs = $driver->linkAttributes(Request::create('/'));
 
     expect($attrs)->toMatchArray([

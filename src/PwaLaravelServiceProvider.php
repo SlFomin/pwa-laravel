@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace SlFomin\PwaLaravel;
 
+use Illuminate\Contracts\Cache\Factory as CacheFactory;
 use SlFomin\PwaLaravel\Blade\PwaDirectives;
 use SlFomin\PwaLaravel\Console\GenerateIconsCommand;
 use SlFomin\PwaLaravel\Console\IconSetsListCommand;
@@ -146,6 +147,8 @@ class PwaLaravelServiceProvider extends PackageServiceProvider
         $this->app->bind(ViteManifestBridge::class);
         $this->app->singleton(PwaManager::class);
 
+        $this->app->scoped(PwaRegistry::class);
+
         $this->app->bind(IconGenerationConfig::class, fn (): IconGenerationConfig => new IconGenerationConfig(
             sizes: array_values(array_map('intval', (array) config('pwa.icons.sizes', [72, 96, 128, 144, 152, 192, 384, 512]))),
             generateMaskable: (bool) config('pwa.icons.generate_maskable', true),
@@ -228,6 +231,26 @@ class PwaLaravelServiceProvider extends PackageServiceProvider
             $class = config('pwa.manifest.dynamic.resolver', DefaultManifestResolver::class);
 
             return $app->make($class);
+        });
+
+        $this->app->bind(StaticManifestDriver::class, function (): StaticManifestDriver {
+            /** @var array<string, mixed> $manifest */
+            $manifest = (array) config('pwa.manifest', []);
+
+            return new StaticManifestDriver($manifest);
+        });
+
+        $this->app->bind(DynamicManifestDriver::class, function ($app): DynamicManifestDriver {
+            /** @var array<string, mixed> $manifest */
+            $manifest = (array) config('pwa.manifest', []);
+
+            return new DynamicManifestDriver(
+                $app->make(ManifestResolver::class),
+                $app->make(CacheFactory::class),
+                $app->make(ShortcutDiscoverer::class),
+                $manifest,
+                (bool) config('pwa.shortcuts.enabled', true),
+            );
         });
 
         $this->app->bind(ManifestDriver::class, function ($app) {

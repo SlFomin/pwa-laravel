@@ -11,17 +11,24 @@ use SlFomin\PwaLaravel\Core\Manifest\ManifestBuilder;
 
 final class StaticManifestDriver implements ManifestDriver
 {
+    /**
+     * @param  array<string, mixed>  $manifest  Секция manifest конкретного PWA (scope).
+     */
+    public function __construct(
+        private readonly array $manifest = [],
+    ) {}
+
     public function resolve(Request $request): ManifestBuilder
     {
-        $path = config('pwa.manifest.static_path');
+        $path = $this->manifest['static_path'] ?? null;
 
         if (! is_string($path) || ! file_exists($path)) {
-            return ManifestBuilder::make(config('pwa.manifest.data', []));
+            return ManifestBuilder::make($this->data());
         }
 
         $contents = file_get_contents($path);
         if ($contents === false) {
-            return ManifestBuilder::make(config('pwa.manifest.data', []));
+            return ManifestBuilder::make($this->data());
         }
 
         $data = json_decode($contents, true);
@@ -32,7 +39,7 @@ final class StaticManifestDriver implements ManifestDriver
                 ]);
             }
 
-            return ManifestBuilder::make(config('pwa.manifest.data', []));
+            return ManifestBuilder::make($this->data());
         }
 
         return ManifestBuilder::make($data);
@@ -40,14 +47,30 @@ final class StaticManifestDriver implements ManifestDriver
 
     public function url(Request $request): string
     {
-        return config('pwa.manifest.route', '/manifest.webmanifest');
+        $route = $this->manifest['route'] ?? '/manifest.webmanifest';
+
+        return is_string($route) ? $route : '/manifest.webmanifest';
     }
 
+    /**
+     * @return array<string, string>
+     */
     public function linkAttributes(Request $request): array
     {
         return [
             'rel' => 'manifest',
             'href' => $this->url($request),
         ];
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function data(): array
+    {
+        /** @var array<string, mixed> $data */
+        $data = is_array($this->manifest['data'] ?? null) ? $this->manifest['data'] : [];
+
+        return $data;
     }
 }
