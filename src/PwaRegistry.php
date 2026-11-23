@@ -33,11 +33,11 @@ use SlFomin\PwaLaravel\Manifest\Drivers\StaticManifestDriver;
  * facade keeps exposing `manifest()`, `manifestUrl()`, `serviceWorkerUrl()`,
  * `worker()` and `driver()` alongside the new `scope()`.
  */
-final class PwaRegistry
+final readonly class PwaRegistry
 {
     public function __construct(
-        private readonly Container $app,
-        private readonly Repository $config,
+        private Container $app,
+        private Repository $config,
     ) {}
 
     /**
@@ -53,7 +53,7 @@ final class PwaRegistry
             return ['default'];
         }
 
-        return array_map('strval', array_keys($pwas));
+        return array_map(strval(...), array_keys($pwas));
     }
 
     /**

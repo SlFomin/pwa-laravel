@@ -15,7 +15,7 @@ final class DefaultManifestResolver implements ManifestResolver
         return $default;
     }
 
-    public function cacheKey(Request $request): ?string
+    public function cacheKey(Request $request): string
     {
         return 'default';
     }

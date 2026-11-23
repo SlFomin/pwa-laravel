@@ -77,7 +77,7 @@ it('throws when sizes is used with a ShortcutIcon object', function (): void {
 })->throws(InvalidShortcutDefinitionException::class, '`sizes`/`type` parameters are only valid');
 
 it('throws when type is used with an icons array', function (): void {
-    new PwaShortcut('Login', icons: [new ShortcutIcon('/icon.png')], type: 'image/png');
+    new PwaShortcut('Login', type: 'image/png', icons: [new ShortcutIcon('/icon.png')]);
 })->throws(InvalidShortcutDefinitionException::class);
 
 it('throws when sizes is used with no icon', function (): void {

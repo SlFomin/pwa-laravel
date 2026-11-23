@@ -23,7 +23,7 @@ use SlFomin\PwaLaravel\Core\Shortcuts\CompositeIconSetRegistry;
 
 it('keeps legacy FQCNs working as aliases to their Core classes', function (string $legacy, string $canonical): void {
     expect(class_exists($legacy) || interface_exists($legacy))->toBeTrue("Legacy alias {$legacy} should resolve");
-    expect((new ReflectionClass($legacy))->getName())->toBe($canonical);
+    expect(new ReflectionClass($legacy)->getName())->toBe($canonical);
 })->with([
     'PwaException' => ['SlFomin\PwaLaravel\Exceptions\PwaException', PwaException::class],
     'InvalidManifestException' => ['SlFomin\PwaLaravel\Exceptions\InvalidManifestException', InvalidManifestException::class],

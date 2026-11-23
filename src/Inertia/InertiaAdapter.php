@@ -8,11 +8,11 @@ use Inertia\Inertia;
 use SlFomin\PwaLaravel\Contracts\ManifestDriver;
 use SlFomin\PwaLaravel\Core\ServiceWorker\WorkerManager;
 
-final class InertiaAdapter
+final readonly class InertiaAdapter
 {
     public function __construct(
-        protected readonly ManifestDriver $manifestDriver,
-        protected readonly WorkerManager $worker,
+        protected ManifestDriver $manifestDriver,
+        protected WorkerManager $worker,
     ) {}
 
     public function boot(): void

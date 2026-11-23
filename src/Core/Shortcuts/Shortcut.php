@@ -64,7 +64,7 @@ final readonly class Shortcut
 
         if ($this->icons !== []) {
             $entry['icons'] = array_map(
-                fn (ShortcutIcon $icon) => $icon->toArray(),
+                fn (ShortcutIcon $icon): array => $icon->toArray(),
                 $this->icons,
             );
         }

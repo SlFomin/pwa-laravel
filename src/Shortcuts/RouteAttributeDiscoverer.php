@@ -28,11 +28,11 @@ use SlFomin\PwaLaravel\Core\Shortcuts\ShortcutIcon;
  * This implementation is uncached — wrap it in {@see CachedDiscoverer} for
  * production use.
  */
-final class RouteAttributeDiscoverer implements ShortcutDiscoverer
+final readonly class RouteAttributeDiscoverer implements ShortcutDiscoverer
 {
     public function __construct(
-        private readonly RouteCollectionInterface $routes,
-        private readonly IconResolver $iconResolver,
+        private RouteCollectionInterface $routes,
+        private IconResolver $iconResolver,
     ) {}
 
     public function discover(): ShortcutCollection

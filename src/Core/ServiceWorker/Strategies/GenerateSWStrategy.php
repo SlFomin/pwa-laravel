@@ -8,11 +8,11 @@ use SlFomin\PwaLaravel\Core\Contracts\ServiceWorkerStrategy;
 use SlFomin\PwaLaravel\Core\ServiceWorker\ServiceWorkerConfig;
 use SlFomin\PwaLaravel\Core\ServiceWorker\ViteConfig;
 
-final class GenerateSWStrategy implements ServiceWorkerStrategy
+final readonly class GenerateSWStrategy implements ServiceWorkerStrategy
 {
     public function __construct(
-        private readonly ServiceWorkerConfig $serviceWorker,
-        private readonly ViteConfig $vite,
+        private ServiceWorkerConfig $serviceWorker,
+        private ViteConfig $vite,
     ) {}
 
     public function path(): string

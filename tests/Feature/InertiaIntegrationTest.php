@@ -112,7 +112,7 @@ it('adds Vary and X-PWA-Inertia headers for Inertia requests', function (): void
     $request = Request::create('/', 'GET');
     $request->headers->set('X-Inertia', 'true');
 
-    $response = $middleware->handle($request, fn () => new Response('ok'));
+    $response = $middleware->handle($request, fn (): Response => new Response('ok'));
 
     expect($response->headers->get('Vary'))->toContain('X-Inertia')
         ->and($response->headers->get('X-PWA-Inertia'))->toBe('1');
@@ -123,7 +123,7 @@ it('adds no-store to Cache-Control for Inertia requests', function (): void {
     $request = Request::create('/', 'GET');
     $request->headers->set('X-Inertia', 'true');
 
-    $response = $middleware->handle($request, fn () => new Response('ok'));
+    $response = $middleware->handle($request, fn (): Response => new Response('ok'));
 
     expect($response->headers->get('Cache-Control'))->toContain('no-store');
 });
@@ -132,7 +132,7 @@ it('does not modify headers for regular requests', function (): void {
     $middleware = new InertiaPwaMiddleware;
     $request = Request::create('/', 'GET');
 
-    $response = $middleware->handle($request, fn () => new Response('ok'));
+    $response = $middleware->handle($request, fn (): Response => new Response('ok'));
 
     expect($response->headers->get('X-PWA-Inertia'))->toBeNull();
 });
@@ -145,7 +145,7 @@ it('does not duplicate no-store if already present', function (): void {
     $innerResponse = new Response('ok');
     $innerResponse->headers->set('Cache-Control', 'no-cache, no-store');
 
-    $response = $middleware->handle($request, fn () => $innerResponse);
+    $response = $middleware->handle($request, fn (): Response => $innerResponse);
     $cacheControl = $response->headers->get('Cache-Control');
 
     expect(substr_count((string) $cacheControl, 'no-store'))->toBe(1);
@@ -159,7 +159,7 @@ it('sets Cache-Control to no-store without leading comma when header is absent',
     $innerResponse = new Response('ok');
     $innerResponse->headers->remove('Cache-Control');
 
-    $response = $middleware->handle($request, fn () => $innerResponse);
+    $response = $middleware->handle($request, fn (): Response => $innerResponse);
     $cacheControl = (string) $response->headers->get('Cache-Control');
 
     expect($cacheControl)->toContain('no-store')
@@ -174,7 +174,7 @@ it('does not duplicate no-store when it leads Cache-Control', function (): void 
     $innerResponse = new Response('ok');
     $innerResponse->headers->set('Cache-Control', 'no-store, max-age=0');
 
-    $response = $middleware->handle($request, fn () => $innerResponse);
+    $response = $middleware->handle($request, fn (): Response => $innerResponse);
 
     expect(substr_count((string) $response->headers->get('Cache-Control'), 'no-store'))->toBe(1);
 });

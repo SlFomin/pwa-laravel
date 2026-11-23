@@ -20,14 +20,14 @@ use SlFomin\PwaLaravel\Core\Shortcuts\ShortcutIcon;
  * Cache key is versioned: bumping the constant forces cache invalidation
  * on package upgrades that change the serialized shape.
  */
-final class CachedDiscoverer implements ShortcutDiscoverer
+final readonly class CachedDiscoverer implements ShortcutDiscoverer
 {
     public const string CACHE_KEY = 'pwa-laravel.shortcuts.v1';
 
     public function __construct(
-        private readonly ShortcutDiscoverer $inner,
-        private readonly Cache $cache,
-        private readonly string $cacheKey = self::CACHE_KEY,
+        private ShortcutDiscoverer $inner,
+        private Cache $cache,
+        private string $cacheKey = self::CACHE_KEY,
     ) {}
 
     public function discover(): ShortcutCollection
@@ -53,7 +53,7 @@ final class CachedDiscoverer implements ShortcutDiscoverer
             return false;
         }
 
-        return array_all($cached, fn ($row) => is_array($row) && isset($row['name'], $row['url'], $row['icons']));
+        return array_all($cached, fn ($row): bool => is_array($row) && isset($row['name'], $row['url'], $row['icons']));
     }
 
     public function flush(): void
@@ -71,7 +71,7 @@ final class CachedDiscoverer implements ShortcutDiscoverer
                 'url' => $shortcut->url,
                 'order' => $shortcut->order,
                 'icons' => array_map(
-                    fn (ShortcutIcon $i) => [
+                    fn (ShortcutIcon $i): array => [
                         'src' => $i->src,
                         'sizes' => $i->sizes,
                         'type' => $i->type,

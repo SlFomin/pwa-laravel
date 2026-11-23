@@ -16,10 +16,10 @@ use Traversable;
  *
  * @implements IteratorAggregate<int, Shortcut>
  */
-final class ShortcutCollection implements Countable, IteratorAggregate
+final readonly class ShortcutCollection implements Countable, IteratorAggregate
 {
     /** @var list<Shortcut> */
-    private readonly array $items;
+    private array $items;
 
     /** @param iterable<Shortcut> $shortcuts */
     public function __construct(iterable $shortcuts = [])
@@ -28,7 +28,7 @@ final class ShortcutCollection implements Countable, IteratorAggregate
             ? array_values($shortcuts)
             : iterator_to_array($shortcuts, preserve_keys: false);
 
-        usort($items, fn (Shortcut $a, Shortcut $b) => $a->order <=> $b->order);
+        usort($items, fn (Shortcut $a, Shortcut $b): int => $a->order <=> $b->order);
 
         $this->items = $items;
     }
@@ -51,6 +51,6 @@ final class ShortcutCollection implements Countable, IteratorAggregate
     /** @return list<array{name: string, url: string, icons?: list<array<string, string>>}> */
     public function toManifestArray(): array
     {
-        return array_map(fn (Shortcut $s) => $s->toManifestArray(), $this->items);
+        return array_map(fn (Shortcut $s): array => $s->toManifestArray(), $this->items);
     }
 }

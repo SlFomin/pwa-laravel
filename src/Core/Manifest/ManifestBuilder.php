@@ -99,7 +99,7 @@ final class ManifestBuilder implements JsonSerializable
         string $type = 'image/png',
         ?string $purpose = null,
     ): self {
-        $icon = compact('src', 'sizes', 'type');
+        $icon = ['src' => $src, 'sizes' => $sizes, 'type' => $type];
         if ($purpose !== null) {
             $icon['purpose'] = $purpose;
         }
@@ -208,7 +208,7 @@ final class ManifestBuilder implements JsonSerializable
     }
 
     /** @var list<string> */
-    private const CSS_COLOR_NAMES = [
+    private const array CSS_COLOR_NAMES = [
         'aliceblue', 'antiquewhite', 'aqua', 'aquamarine', 'azure', 'beige', 'bisque', 'black',
         'blanchedalmond', 'blue', 'blueviolet', 'brown', 'burlywood', 'cadetblue', 'chartreuse',
         'chocolate', 'coral', 'cornflowerblue', 'cornsilk', 'crimson', 'cyan', 'darkblue',

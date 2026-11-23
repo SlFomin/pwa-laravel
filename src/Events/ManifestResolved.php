@@ -7,10 +7,10 @@ namespace SlFomin\PwaLaravel\Events;
 use Illuminate\Http\Request;
 use SlFomin\PwaLaravel\Core\Manifest\ManifestBuilder;
 
-final class ManifestResolved
+final readonly class ManifestResolved
 {
     public function __construct(
-        public readonly Request $request,
-        public readonly ManifestBuilder $manifest,
+        public Request $request,
+        public ManifestBuilder $manifest,
     ) {}
 }

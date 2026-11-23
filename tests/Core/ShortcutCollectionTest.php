@@ -26,7 +26,7 @@ it('sorts shortcuts by order ascending', function (): void {
         new Shortcut('B', '/b', order: 20),
     ]);
 
-    $names = array_map(fn (Shortcut $s) => $s->name, iterator_to_array($c));
+    $names = array_map(fn (Shortcut $s): string => $s->name, iterator_to_array($c));
 
     expect($names)->toBe(['A', 'B', 'C']);
 });

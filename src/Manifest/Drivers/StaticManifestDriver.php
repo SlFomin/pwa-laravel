@@ -9,13 +9,13 @@ use Illuminate\Support\Facades\Log;
 use SlFomin\PwaLaravel\Contracts\ManifestDriver;
 use SlFomin\PwaLaravel\Core\Manifest\ManifestBuilder;
 
-final class StaticManifestDriver implements ManifestDriver
+final readonly class StaticManifestDriver implements ManifestDriver
 {
     /**
      * @param  array<string, mixed>  $manifest  Секция manifest конкретного PWA (scope).
      */
     public function __construct(
-        private readonly array $manifest = [],
+        private array $manifest = [],
     ) {}
 
     public function resolve(Request $request): ManifestBuilder

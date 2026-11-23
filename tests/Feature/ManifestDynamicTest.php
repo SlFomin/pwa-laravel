@@ -124,7 +124,7 @@ it('dynamic driver skips cache when resolver returns null cache key', function (
         }
     };
 
-    $this->app->bind(ManifestResolver::class, fn () => $nullKeyResolver);
+    $this->app->bind(ManifestResolver::class, fn (): object => $nullKeyResolver);
 
     $driver = app(DynamicManifestDriver::class);
     $manifest = $driver->resolve(Request::create('/'));
@@ -164,13 +164,13 @@ it('custom resolver can override manifest fields', function (): void {
             return $default->name('Custom App')->themeColor('#ff0000');
         }
 
-        public function cacheKey(Request $request): ?string
+        public function cacheKey(Request $request): string
         {
             return 'custom';
         }
     };
 
-    $this->app->bind(ManifestResolver::class, fn () => $customResolver);
+    $this->app->bind(ManifestResolver::class, fn (): object => $customResolver);
 
     $driver = app(DynamicManifestDriver::class);
     $manifest = $driver->resolve(Request::create('/'));

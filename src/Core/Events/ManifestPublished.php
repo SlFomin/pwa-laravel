@@ -6,11 +6,11 @@ namespace SlFomin\PwaLaravel\Core\Events;
 
 use SlFomin\PwaLaravel\Core\Manifest\ManifestBuilder;
 
-final class ManifestPublished
+final readonly class ManifestPublished
 {
     public function __construct(
-        public readonly string $path,
-        public readonly ManifestBuilder $manifest,
-        public readonly int $bytes,
+        public string $path,
+        public ManifestBuilder $manifest,
+        public int $bytes,
     ) {}
 }

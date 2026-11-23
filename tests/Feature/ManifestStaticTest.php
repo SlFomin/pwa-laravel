@@ -76,7 +76,7 @@ it('logs warning when manifest file contains invalid json', function (): void {
 
     Log::shouldHaveReceived('warning')
         ->once()
-        ->withArgs(fn (string $message) => str_contains($message, '[PWA]'));
+        ->withArgs(fn (string $message): bool => str_contains($message, '[PWA]'));
 
     unlink($tmpFile);
 });

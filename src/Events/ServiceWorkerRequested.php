@@ -6,11 +6,11 @@ namespace SlFomin\PwaLaravel\Events;
 
 use Illuminate\Http\Request;
 
-final class ServiceWorkerRequested
+final readonly class ServiceWorkerRequested
 {
     public function __construct(
-        public readonly Request $request,
-        public readonly string $path,
-        public readonly string $url,
+        public Request $request,
+        public string $path,
+        public string $url,
     ) {}
 }

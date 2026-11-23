@@ -10,12 +10,12 @@ use SlFomin\PwaLaravel\Core\Contracts\IconGenerator;
 use SlFomin\PwaLaravel\Core\Exceptions\IconGenerationException;
 use SlFomin\PwaLaravel\Core\Manifest\IconGenerationConfig;
 
-final class IconProcessor implements IconGenerator
+final readonly class IconProcessor implements IconGenerator
 {
-    protected readonly ImageManager $manager;
+    protected ImageManager $manager;
 
     public function __construct(
-        private readonly IconGenerationConfig $config,
+        private IconGenerationConfig $config,
     ) {
         $this->manager = new ImageManager(new GdDriver);
     }

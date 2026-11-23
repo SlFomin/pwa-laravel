@@ -10,11 +10,11 @@ use SlFomin\PwaLaravel\Core\Exceptions\IconSetNotFoundException;
  * Composes multiple registries in priority order. Attribute-based lookup
  * (class-local) takes precedence over config-based (global).
  */
-final class CompositeIconSetRegistry implements IconSetRegistry
+final readonly class CompositeIconSetRegistry implements IconSetRegistry
 {
     /** @param list<IconSetRegistry> $registries Ordered by priority, first wins. */
     public function __construct(
-        private readonly array $registries,
+        private array $registries,
     ) {}
 
     public function get(string $name, ?string $contextClass = null): array

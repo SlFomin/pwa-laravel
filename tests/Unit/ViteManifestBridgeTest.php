@@ -48,7 +48,6 @@ it('clears cache', function (): void {
     $bridge->clear();
 
     $property = new ReflectionProperty($bridge, 'manifest');
-    $property->setAccessible(true);
     expect($property->getValue($bridge))->toBeNull();
 });
 

@@ -14,7 +14,7 @@ it('constructs with src only', function (): void {
 });
 
 it('toArray contains only src when other fields are null', function (): void {
-    expect((new ShortcutIcon('/icon.png'))->toArray())->toBe(['src' => '/icon.png']);
+    expect(new ShortcutIcon('/icon.png')->toArray())->toBe(['src' => '/icon.png']);
 });
 
 it('toArray includes all non-null fields', function (): void {

@@ -14,10 +14,10 @@ namespace SlFomin\PwaLaravel\Core\Shortcuts;
  * - Missing files: returns null.
  * - Unsupported formats: returns null.
  */
-final class FilesystemIconMetadataProbe implements IconMetadataProbe
+final readonly class FilesystemIconMetadataProbe implements IconMetadataProbe
 {
     public function __construct(
-        private readonly string $publicPath,
+        private string $publicPath,
     ) {}
 
     public function probe(string $src): ?IconMetadata

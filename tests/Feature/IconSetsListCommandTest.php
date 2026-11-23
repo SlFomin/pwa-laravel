@@ -7,9 +7,9 @@ use SlFomin\PwaLaravel\Core\Shortcuts\ShortcutIcon;
 
 function bindFakeIconSetRegistry(array $sets): void
 {
-    app()->bind(IconSetRegistry::class, fn () => new class($sets) implements IconSetRegistry
+    app()->bind(IconSetRegistry::class, fn (): IconSetRegistry => new readonly class($sets) implements IconSetRegistry
     {
-        public function __construct(private readonly array $sets) {}
+        public function __construct(private array $sets) {}
 
         public function get(string $name, ?string $contextClass = null): array
         {

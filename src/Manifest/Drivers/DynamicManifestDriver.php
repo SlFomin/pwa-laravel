@@ -11,17 +11,17 @@ use SlFomin\PwaLaravel\Contracts\ManifestResolver;
 use SlFomin\PwaLaravel\Core\Manifest\ManifestBuilder;
 use SlFomin\PwaLaravel\Core\Shortcuts\ShortcutDiscoverer;
 
-final class DynamicManifestDriver implements ManifestDriver
+final readonly class DynamicManifestDriver implements ManifestDriver
 {
     /**
      * @param  array<string, mixed>  $manifest  Секция manifest конкретного PWA (scope).
      */
     public function __construct(
-        protected readonly ManifestResolver $resolver,
-        protected readonly CacheFactory $cacheFactory,
-        protected readonly ShortcutDiscoverer $shortcuts,
-        protected readonly array $manifest = [],
-        protected readonly bool $shortcutsEnabled = true,
+        protected ManifestResolver $resolver,
+        protected CacheFactory $cacheFactory,
+        protected ShortcutDiscoverer $shortcuts,
+        protected array $manifest = [],
+        protected bool $shortcutsEnabled = true,
     ) {}
 
     public function resolve(Request $request): ManifestBuilder
@@ -42,7 +42,7 @@ final class DynamicManifestDriver implements ManifestDriver
             return $this->injectShortcuts($this->resolver->resolve($request, $default));
         }
 
-        $fullKey = (string) ($dynamic['cache_key_prefix'] ?? 'pwa.manifest.').$cacheKey;
+        $fullKey = ($dynamic['cache_key_prefix'] ?? 'pwa.manifest.').$cacheKey;
         $ttl = (int) ($dynamic['cache_ttl'] ?? 3600);
         $store = is_string($s = $dynamic['cache_store'] ?? null) ? $s : null;
 

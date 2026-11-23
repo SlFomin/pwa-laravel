@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace SlFomin\PwaLaravel\Core\ServiceWorker;
 
-final class WorkerManager
+final readonly class WorkerManager
 {
     public function __construct(
-        protected readonly ServiceWorkerConfig $config,
-        protected readonly ViteManifestBridge $vite,
+        protected ServiceWorkerConfig $config,
+        protected ViteManifestBridge $vite,
     ) {}
 
     public function registrationUrl(): string

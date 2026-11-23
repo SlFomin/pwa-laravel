@@ -12,9 +12,9 @@ use SlFomin\PwaLaravel\Manifest\Resolvers\DefaultManifestResolver;
 
 function bindShortcuts(array $shortcuts): void
 {
-    app()->bind(ShortcutDiscoverer::class, fn () => new class($shortcuts) implements ShortcutDiscoverer
+    app()->bind(ShortcutDiscoverer::class, fn (): ShortcutDiscoverer => new readonly class($shortcuts) implements ShortcutDiscoverer
     {
-        public function __construct(private readonly array $items) {}
+        public function __construct(private array $items) {}
 
         public function discover(): ShortcutCollection
         {

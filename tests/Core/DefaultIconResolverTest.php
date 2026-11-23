@@ -11,9 +11,9 @@ use SlFomin\PwaLaravel\Core\Shortcuts\ShortcutIcon;
 
 function makeProbe(?IconMetadata $metadata): IconMetadataProbe
 {
-    return new class($metadata) implements IconMetadataProbe
+    return new readonly class($metadata) implements IconMetadataProbe
     {
-        public function __construct(private readonly ?IconMetadata $meta) {}
+        public function __construct(private ?IconMetadata $meta) {}
 
         public function probe(string $src): ?IconMetadata
         {
@@ -45,9 +45,9 @@ function makeNullIconSetRegistry(): IconSetRegistry
 
 function makeFilledIconSetRegistry(array $sets): IconSetRegistry
 {
-    return new class($sets) implements IconSetRegistry
+    return new readonly class($sets) implements IconSetRegistry
     {
-        public function __construct(private readonly array $sets) {}
+        public function __construct(private array $sets) {}
 
         public function get(string $name, ?string $contextClass = null): array
         {

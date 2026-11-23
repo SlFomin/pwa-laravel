@@ -6,9 +6,9 @@ namespace SlFomin\PwaLaravel\Events;
 
 use Illuminate\Http\Request;
 
-final class ManifestResolving
+final readonly class ManifestResolving
 {
     public function __construct(
-        public readonly Request $request,
+        public Request $request,
     ) {}
 }

@@ -10,8 +10,7 @@ final class PwaDirectives
 {
     public static function register(): void
     {
-        Blade::directive('pwaMeta', function (): string {
-            return <<<'PHP'
+        Blade::directive('pwaMeta', fn (): string => <<<'PHP'
                 <?php
                     $__pwaDriver = app(\SlFomin\PwaLaravel\Contracts\ManifestDriver::class);
                     $__pwaRequest = request();
@@ -20,18 +19,15 @@ final class PwaDirectives
                         'manifestLink' => $__pwaDriver->linkAttributes($__pwaRequest),
                     ])->render();
                 ?>
-                PHP;
-        });
+                PHP);
 
-        Blade::directive('pwaRegisterSW', function (): string {
-            return <<<'PHP'
+        Blade::directive('pwaRegisterSW', fn (): string => <<<'PHP'
                 <?php
                     echo view('pwa::directives.sw-register', [
                         'worker' => app(\SlFomin\PwaLaravel\Core\ServiceWorker\WorkerManager::class),
                     ])->render();
                 ?>
-                PHP;
-        });
+                PHP);
 
         Blade::directive('pwaInstallButton', function (string $expression): string {
             $expression = trim($expression) ?: "''";

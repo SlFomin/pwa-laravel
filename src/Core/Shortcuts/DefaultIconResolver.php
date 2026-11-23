@@ -21,11 +21,11 @@ namespace SlFomin\PwaLaravel\Core\Shortcuts;
  *
  * In v1.3 this class is extended with icon-set resolution.
  */
-final class DefaultIconResolver implements IconResolver
+final readonly class DefaultIconResolver implements IconResolver
 {
     public function __construct(
-        private readonly IconMetadataProbe $probe,
-        private readonly IconSetRegistry $iconSetRegistry,
+        private IconMetadataProbe $probe,
+        private IconSetRegistry $iconSetRegistry,
     ) {}
 
     public function resolve(IconResolutionRequest $request): array
@@ -36,20 +36,20 @@ final class DefaultIconResolver implements IconResolver
                 $request->sourceClass,
             );
 
-            return array_map(fn (ShortcutIcon $i) => $this->enrich($i), $icons);
+            return array_map($this->enrich(...), $icons);
         }
 
         if ($request->iconsArray !== null) {
             /** @var list<ShortcutIcon> $result */
             $result = array_map(
-                fn (ShortcutIcon $i) => $this->enrich($i),
+                $this->enrich(...),
                 $request->iconsArray
             );
 
             return $result;
         }
 
-        if ($request->iconObject !== null) {
+        if ($request->iconObject instanceof ShortcutIcon) {
             return [$this->enrich($request->iconObject)];
         }
 
@@ -71,7 +71,7 @@ final class DefaultIconResolver implements IconResolver
     ): ShortcutIcon {
         if ($sizes === null || $type === null) {
             $metadata = $this->probe->probe($src);
-            if ($metadata !== null) {
+            if ($metadata instanceof IconMetadata) {
                 $sizes ??= $metadata->sizes;
                 $type ??= $metadata->type;
             }
@@ -91,7 +91,7 @@ final class DefaultIconResolver implements IconResolver
         }
 
         $metadata = $this->probe->probe($icon->src);
-        if ($metadata === null) {
+        if (! $metadata instanceof IconMetadata) {
             return $icon;
         }
 

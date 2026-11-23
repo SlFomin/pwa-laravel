@@ -23,11 +23,11 @@ use SlFomin\PwaLaravel\Core\Shortcuts\ShortcutIcon;
  *
  * Each entry must contain at least `src`. Optional keys: `sizes`, `type`, `purpose`.
  */
-final class ConfigIconSetRegistry implements IconSetRegistry
+final readonly class ConfigIconSetRegistry implements IconSetRegistry
 {
     public function __construct(
-        private readonly Config $config,
-        private readonly string $configKey = 'pwa.icon_sets',
+        private Config $config,
+        private string $configKey = 'pwa.icon_sets',
     ) {}
 
     public function get(string $name, ?string $contextClass = null): array
@@ -41,7 +41,7 @@ final class ConfigIconSetRegistry implements IconSetRegistry
         }
 
         return array_values(array_map(
-            fn ($entry) => match (true) {
+            fn ($entry): ShortcutIcon => match (true) {
                 $entry instanceof ShortcutIcon => $entry,
                 is_array($entry) => new ShortcutIcon(
                     src: $entry['src'],

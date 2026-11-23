@@ -10,11 +10,11 @@ use Illuminate\Http\Response;
 use SlFomin\PwaLaravel\Core\Contracts\ServiceWorkerStrategy;
 use SlFomin\PwaLaravel\Events\ServiceWorkerRequested;
 
-final class ServiceWorkerController
+final readonly class ServiceWorkerController
 {
     public function __construct(
-        private readonly ServiceWorkerStrategy $strategy,
-        private readonly Dispatcher $events,
+        private ServiceWorkerStrategy $strategy,
+        private Dispatcher $events,
     ) {}
 
     public function __invoke(Request $request): Response

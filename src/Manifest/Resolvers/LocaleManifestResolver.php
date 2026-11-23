@@ -8,13 +8,13 @@ use Illuminate\Http\Request;
 use SlFomin\PwaLaravel\Contracts\ManifestResolver;
 use SlFomin\PwaLaravel\Core\Manifest\ManifestBuilder;
 
-final class LocaleManifestResolver implements ManifestResolver
+final readonly class LocaleManifestResolver implements ManifestResolver
 {
     /**
      * @param  array<string, array<string, mixed>>  $translations
      */
     public function __construct(
-        protected readonly array $translations = [],
+        protected array $translations = [],
     ) {}
 
     public function resolve(Request $request, ManifestBuilder $default): ManifestBuilder
@@ -27,7 +27,7 @@ final class LocaleManifestResolver implements ManifestResolver
             ->merge($translated);
     }
 
-    public function cacheKey(Request $request): ?string
+    public function cacheKey(Request $request): string
     {
         return 'locale.'.app()->getLocale();
     }

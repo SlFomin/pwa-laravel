@@ -77,7 +77,7 @@ final readonly class ShortcutIcon
                 'type' => $this->type,
                 'purpose' => $this->purpose,
             ],
-            fn ($value) => $value !== null,
+            fn (?string $value): bool => $value !== null,
         );
     }
 

@@ -62,12 +62,10 @@ final class PublishManifestCommand extends Command
             $flags |= JSON_PRETTY_PRINT;
         }
 
-        if (file_exists($path) && ! $this->option('force')) {
-            if (! $this->confirm("File already exists at {$path}. Overwrite?")) {
-                $this->line('Aborted. Use --force to skip this prompt.');
+        if (file_exists($path) && ! $this->option('force') && ! $this->confirm("File already exists at {$path}. Overwrite?")) {
+            $this->line('Aborted. Use --force to skip this prompt.');
 
-                return self::FAILURE;
-            }
+            return self::FAILURE;
         }
 
         $json = $manifest->toJson($flags);

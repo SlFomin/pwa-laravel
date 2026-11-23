@@ -67,7 +67,7 @@ class PwaLaravelServiceProvider extends PackageServiceProvider
      *
      * @var array<string, class-string>
      */
-    private const COMPAT_ALIASES = [
+    private const array COMPAT_ALIASES = [
         'SlFomin\\PwaLaravel\\Exceptions\\PwaException' => PwaException::class,
         'SlFomin\\PwaLaravel\\Exceptions\\InvalidManifestException' => InvalidManifestException::class,
         'SlFomin\\PwaLaravel\\Exceptions\\IconGenerationException' => IconGenerationException::class,
@@ -150,36 +150,34 @@ class PwaLaravelServiceProvider extends PackageServiceProvider
         $this->app->scoped(PwaRegistry::class);
 
         $this->app->bind(IconGenerationConfig::class, fn (): IconGenerationConfig => new IconGenerationConfig(
-            sizes: array_values(array_map('intval', (array) config('pwa.icons.sizes', [72, 96, 128, 144, 152, 192, 384, 512]))),
+            sizes: array_values(array_map(intval(...), (array) config('pwa.icons.sizes', [72, 96, 128, 144, 152, 192, 384, 512]))),
             generateMaskable: (bool) config('pwa.icons.generate_maskable', true),
-            maskableSizes: array_values(array_map('intval', (array) config('pwa.icons.maskable_sizes', [192, 512]))),
+            maskableSizes: array_values(array_map(intval(...), (array) config('pwa.icons.maskable_sizes', [192, 512]))),
             maskablePadding: (float) config('pwa.icons.maskable_padding', 0.1),
             maskableBackground: (string) (config('pwa.icons.maskable_background') ?? config('pwa.manifest.data.background_color', '#ffffff')),
             generateAppleTouch: (bool) config('pwa.icons.generate_apple_touch', true),
             appleTouchSize: (int) config('pwa.icons.apple_touch_size', 180),
             generateFavicon: (bool) config('pwa.icons.generate_favicon', true),
-            faviconSizes: array_values(array_map('intval', (array) config('pwa.icons.favicon_sizes', [16, 32]))),
+            faviconSizes: array_values(array_map(intval(...), (array) config('pwa.icons.favicon_sizes', [16, 32]))),
             quality: (int) config('pwa.icons.quality', 90),
             outputUrlPrefix: (string) config('pwa.icons.output_url_prefix', '/icons'),
         ));
 
         $this->app->bind(IconGenerator::class, IconProcessor::class);
 
-        $this->app->bind(ServiceWorkerStrategy::class, function ($app) {
-            return match (config('pwa.service_worker.strategy', 'generateSW')) {
-                'injectManifest' => $app->make(InjectManifestStrategy::class),
-                default => $app->make(GenerateSWStrategy::class),
-            };
+        $this->app->bind(ServiceWorkerStrategy::class, fn ($app) => match (config('pwa.service_worker.strategy', 'generateSW')) {
+            'injectManifest' => $app->make(InjectManifestStrategy::class),
+            default => $app->make(GenerateSWStrategy::class),
         });
 
         $this->app->bind(
             IconMetadataProbe::class,
-            fn ($app) => new FilesystemIconMetadataProbe($app['path.public']),
+            fn ($app): FilesystemIconMetadataProbe => new FilesystemIconMetadataProbe($app['path.public']),
         );
 
         $this->app->bind(
             ConfigIconSetRegistry::class,
-            fn ($app) => new ConfigIconSetRegistry(
+            fn ($app): ConfigIconSetRegistry => new ConfigIconSetRegistry(
                 $app['config'],
             ),
         );
@@ -188,28 +186,22 @@ class PwaLaravelServiceProvider extends PackageServiceProvider
             AttributeIconSetRegistry::class,
         );
 
-        $this->app->bind(IconSetRegistry::class, function ($app) {
-            return new CompositeIconSetRegistry([
-                $app->make(AttributeIconSetRegistry::class),
-                $app->make(ConfigIconSetRegistry::class),
-            ]);
-        });
+        $this->app->bind(IconSetRegistry::class, fn ($app) => new CompositeIconSetRegistry([
+            $app->make(AttributeIconSetRegistry::class),
+            $app->make(ConfigIconSetRegistry::class),
+        ]));
 
-        $this->app->bind(IconResolver::class, function ($app) {
-            return new DefaultIconResolver(
-                $app->make(IconMetadataProbe::class),
-                $app->make(IconSetRegistry::class),
-            );
-        });
+        $this->app->bind(IconResolver::class, fn ($app) => new DefaultIconResolver(
+            $app->make(IconMetadataProbe::class),
+            $app->make(IconSetRegistry::class),
+        ));
 
-        $this->app->bind(RouteAttributeDiscoverer::class, function ($app) {
-            return new RouteAttributeDiscoverer(
-                $app['router']->getRoutes(),
-                $app->make(IconResolver::class),
-            );
-        });
+        $this->app->bind(RouteAttributeDiscoverer::class, fn ($app) => new RouteAttributeDiscoverer(
+            $app['router']->getRoutes(),
+            $app->make(IconResolver::class),
+        ));
 
-        $this->app->scoped(ShortcutDiscoverer::class, function ($app) {
+        $this->app->scoped(ShortcutDiscoverer::class, function ($app): RouteAttributeDiscoverer|CachedDiscoverer {
             $base = new RouteAttributeDiscoverer(
                 $app['router']->getRoutes(),
                 $app->make(IconResolver::class),
@@ -253,14 +245,12 @@ class PwaLaravelServiceProvider extends PackageServiceProvider
             );
         });
 
-        $this->app->bind(ManifestDriver::class, function ($app) {
-            return match (config('pwa.manifest.driver', 'static')) {
-                'static' => $app->make(StaticManifestDriver::class),
-                'dynamic' => $app->make(DynamicManifestDriver::class),
-                default => throw new \InvalidArgumentException(
-                    'Unknown manifest driver: '.config('pwa.manifest.driver')
-                ),
-            };
+        $this->app->bind(ManifestDriver::class, fn ($app) => match (config('pwa.manifest.driver', 'static')) {
+            'static' => $app->make(StaticManifestDriver::class),
+            'dynamic' => $app->make(DynamicManifestDriver::class),
+            default => throw new \InvalidArgumentException(
+                'Unknown manifest driver: '.config('pwa.manifest.driver')
+            ),
         });
 
         $this->app->alias(PwaManager::class, 'pwa');

@@ -7,6 +7,7 @@ use Illuminate\Routing\RouteCollection;
 use SlFomin\PwaLaravel\Core\Shortcuts\IconMetadata;
 use SlFomin\PwaLaravel\Core\Shortcuts\IconMetadataProbe;
 use SlFomin\PwaLaravel\Core\Shortcuts\IconResolver;
+use SlFomin\PwaLaravel\Core\Shortcuts\Shortcut;
 use SlFomin\PwaLaravel\Core\Shortcuts\ShortcutCollection;
 use SlFomin\PwaLaravel\Shortcuts\RouteAttributeDiscoverer;
 use SlFomin\PwaLaravel\Tests\Fixtures\IconSetTestController;
@@ -14,7 +15,7 @@ use SlFomin\PwaLaravel\Tests\Fixtures\ShortcutTestController;
 
 beforeEach(function (): void {
     // Null probe — no filesystem reads in unit tests
-    $this->app->bind(IconMetadataProbe::class, fn () => new class implements IconMetadataProbe
+    $this->app->bind(IconMetadataProbe::class, fn (): IconMetadataProbe => new class implements IconMetadataProbe
     {
         public function probe(string $src): ?IconMetadata
         {
@@ -65,7 +66,7 @@ it('sorts discovered shortcuts by order', function (): void {
     $discoverer = new RouteAttributeDiscoverer($routes, app(IconResolver::class));
 
     $names = array_map(
-        fn ($s) => $s->name,
+        fn (Shortcut $s): string => $s->name,
         iterator_to_array($discoverer->discover())
     );
 
@@ -91,7 +92,7 @@ it('skips routes with no #[PwaShortcut] attribute', function (): void {
 
 it('skips closure-based routes silently', function (): void {
     $collection = new RouteCollection;
-    $route = new Route(['GET'], '/home', ['uses' => fn () => 'home']);
+    $route = new Route(['GET'], '/home', ['uses' => fn (): string => 'home']);
     $collection->add($route);
 
     $discoverer = new RouteAttributeDiscoverer($collection, app(IconResolver::class));

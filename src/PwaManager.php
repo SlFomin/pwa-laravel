@@ -12,12 +12,12 @@ use SlFomin\PwaLaravel\Core\ServiceWorker\WorkerManager;
 use SlFomin\PwaLaravel\Events\ManifestResolved;
 use SlFomin\PwaLaravel\Events\ManifestResolving;
 
-final class PwaManager
+final readonly class PwaManager
 {
     public function __construct(
-        protected readonly ManifestDriver $manifestDriver,
-        protected readonly WorkerManager $worker,
-        protected readonly Dispatcher $events,
+        protected ManifestDriver $manifestDriver,
+        protected WorkerManager $worker,
+        protected Dispatcher $events,
     ) {}
 
     public function manifest(?Request $request = null): ManifestBuilder

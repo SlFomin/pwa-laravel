@@ -34,9 +34,7 @@ it('dispatches ManifestResolving and ManifestResolved when PwaManager::manifest 
     app(PwaManager::class)->manifest();
 
     Event::assertDispatched(ManifestResolving::class);
-    Event::assertDispatched(ManifestResolved::class, function (ManifestResolved $event): bool {
-        return $event->manifest->get('name') === 'Test PWA';
-    });
+    Event::assertDispatched(ManifestResolved::class, fn (ManifestResolved $event): bool => $event->manifest->get('name') === 'Test PWA');
 });
 
 it('dispatches ManifestResolved when manifest route is requested', function (): void {
@@ -76,9 +74,7 @@ it('dispatches ServiceWorkerRequested when SW route is served', function (): voi
 
         $this->get('/sw.js')->assertOk();
 
-        Event::assertDispatched(ServiceWorkerRequested::class, function (ServiceWorkerRequested $event) use ($swPath): bool {
-            return $event->url === '/sw.js' && $event->path === $swPath;
-        });
+        Event::assertDispatched(ServiceWorkerRequested::class, fn (ServiceWorkerRequested $event): bool => $event->url === '/sw.js' && $event->path === $swPath);
     } finally {
         @unlink($swPath);
         @rmdir($buildDir);
@@ -109,11 +105,9 @@ it('dispatches ManifestPublished after pwa:publish-manifest succeeds', function 
 
         $this->artisan('pwa:publish-manifest')->assertExitCode(0);
 
-        Event::assertDispatched(ManifestPublished::class, function (ManifestPublished $event) use ($tmpPath): bool {
-            return $event->path === $tmpPath
-                && $event->bytes > 0
-                && $event->manifest->get('name') === 'Test PWA';
-        });
+        Event::assertDispatched(ManifestPublished::class, fn (ManifestPublished $event): bool => $event->path === $tmpPath
+            && $event->bytes > 0
+            && $event->manifest->get('name') === 'Test PWA');
     } finally {
         @unlink($tmpPath);
     }
@@ -135,11 +129,9 @@ it('dispatches IconsGenerated after pwa:generate-icons succeeds', function (): v
         $this->artisan('pwa:generate-icons', ['source' => $source, '--output' => $output])
             ->assertExitCode(0);
 
-        Event::assertDispatched(IconsGenerated::class, function (IconsGenerated $event) use ($source, $output): bool {
-            return $event->sourcePath === $source
-                && $event->outputPath === $output
-                && count($event->icons) > 0;
-        });
+        Event::assertDispatched(IconsGenerated::class, fn (IconsGenerated $event): bool => $event->sourcePath === $source
+            && $event->outputPath === $output
+            && count($event->icons) > 0);
     } finally {
         if (is_dir($output)) {
             foreach (glob($output.'/*') ?: [] as $f) {
@@ -166,11 +158,11 @@ it('PwaEvents::manifestResolving registers a listener', function (): void {
 it('PwaEvents helpers register listeners for all five events', function (): void {
     $dispatcher = Event::getFacadeRoot();
 
-    PwaEvents::manifestResolving(fn () => null);
-    PwaEvents::manifestResolved(fn () => null);
-    PwaEvents::serviceWorkerRequested(fn () => null);
-    PwaEvents::iconsGenerated(fn () => null);
-    PwaEvents::manifestPublished(fn () => null);
+    PwaEvents::manifestResolving(fn (): null => null);
+    PwaEvents::manifestResolved(fn (): null => null);
+    PwaEvents::serviceWorkerRequested(fn (): null => null);
+    PwaEvents::iconsGenerated(fn (): null => null);
+    PwaEvents::manifestPublished(fn (): null => null);
 
     expect($dispatcher->hasListeners(ManifestResolving::class))->toBeTrue()
         ->and($dispatcher->hasListeners(ManifestResolved::class))->toBeTrue()

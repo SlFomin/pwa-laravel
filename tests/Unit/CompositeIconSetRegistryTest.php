@@ -9,9 +9,9 @@ use SlFomin\PwaLaravel\Core\Shortcuts\ShortcutIcon;
 
 function makeFixedIconSetRegistry(array $sets): IconSetRegistry
 {
-    return new class($sets) implements IconSetRegistry
+    return new readonly class($sets) implements IconSetRegistry
     {
-        public function __construct(private readonly array $sets) {}
+        public function __construct(private array $sets) {}
 
         public function get(string $name, ?string $contextClass = null): array
         {
