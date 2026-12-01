@@ -67,7 +67,7 @@ it('dynamic driver skips cache when cache disabled', function (): void {
 });
 
 it('dynamic driver caches manifest when cache enabled', function (): void {
-    config(['pwa.manifest.dynamic.cache' => true]);
+    config(['pwa.manifest.dynamic.cache' => true, 'cache.default' => 'array']);
 
     $driver = app(DynamicManifestDriver::class);
     $first = $driver->resolve(Request::create('/'));
@@ -173,4 +173,46 @@ it('custom resolver can override manifest fields', function (): void {
 
     expect($manifest->get('name'))->toBe('Custom App')
         ->and($manifest->get('theme_color'))->toBe('#ff0000');
+});
+
+// --- Cache serialization (Laravel 13 serializable_classes) ---
+
+it('dynamic driver survives cache that forbids unserializing objects', function (): void {
+    config([
+        'pwa.manifest.dynamic.cache' => true,
+        'cache.default' => 'array',
+        'cache.stores.array.serialize' => true,
+        'cache.serializable_classes' => false,
+    ]);
+    app('cache')->forgetDriver('array');
+
+    $driver = app(DynamicManifestDriver::class);
+    $driver->resolve(Request::create('/'));
+    $cached = $driver->resolve(Request::create('/'));
+
+    expect($cached)->toBeInstanceOf(ManifestBuilder::class)
+        ->and($cached->get('name'))->toBe('Base App');
+});
+
+it('manifest route responds 200 from cache that forbids unserializing objects', function (): void {
+    config([
+        'pwa.manifest.dynamic.cache' => true,
+        'cache.default' => 'array',
+        'cache.stores.array.serialize' => true,
+        'cache.serializable_classes' => false,
+    ]);
+    app('cache')->forgetDriver('array');
+
+    $this->get('/manifest.webmanifest')->assertOk();
+    $this->get('/manifest.webmanifest')->assertOk()->assertJsonPath('name', 'Base App');
+});
+
+it('dynamic driver rebuilds manifest when cache holds a stale non-array value', function (): void {
+    config(['pwa.manifest.dynamic.cache' => true, 'cache.default' => 'array']);
+    Cache::put('pwa.manifest.default', 'stale', 3600);
+
+    $manifest = app(DynamicManifestDriver::class)->resolve(Request::create('/'));
+
+    expect($manifest->get('name'))->toBe('Base App')
+        ->and(Cache::get('pwa.manifest.default'))->toBeArray();
 });
