@@ -36,11 +36,19 @@ final class DynamicManifestDriver implements ManifestDriver
         $ttl = (int) config('pwa.manifest.dynamic.cache_ttl', 3600);
         $store = config('pwa.manifest.dynamic.cache_store');
 
-        return $this->cacheFactory->store($store)->remember(
-            $fullKey,
-            $ttl,
-            fn (): ManifestBuilder => $this->injectShortcuts($this->resolver->resolve($request, $default)),
-        );
+        // В кэше храним массив, а не объект: при cache.serializable_classes = false
+        // (значение по умолчанию в Laravel 13) объект вернулся бы __PHP_Incomplete_Class.
+        $cache = $this->cacheFactory->store($store);
+        $cached = $cache->get($fullKey);
+
+        if (is_array($cached)) {
+            return ManifestBuilder::make($cached);
+        }
+
+        $manifest = $this->injectShortcuts($this->resolver->resolve($request, $default));
+        $cache->put($fullKey, $manifest->toArray(), $ttl);
+
+        return $manifest;
     }
 
     public function url(Request $request): string
