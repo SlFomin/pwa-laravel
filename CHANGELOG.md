@@ -1,4 +1,11 @@
 
+## [0.2.2](https://github.com/slfomin/pwa-laravel/compare/v0.2.1...v0.2.2) (2026-12-21)
+
+
+### Bug Fixes
+
+* **manifest:** Исправлена ошибка 500 при кэшировании манифеста в Laravel 13 ([8fc50b6](https://github.com/slfomin/pwa-laravel/commit/8fc50b6fa64e5822c6690c588aa284fbadae7bf9))
+
 # [0.2.0](https://github.com/slfomin/pwa-laravel/compare/v0.1.0...v0.2.0) (2026-05-25)
 
 
