@@ -1,6 +1,6 @@
 {
     "name": "@slfomin/pwa-laravel",
-    "version": "0.2.0",
+    "version": "0.2.2",
     "description": "Vite plugin and client helpers for slfomin/pwa-laravel",
     "keywords": [
         "laravel",
@@ -88,6 +88,7 @@
         "jsdom": "^29.1.1",
         "laravel-vite-plugin": "^3.1.0",
         "react": "^19.0",
+        "react-dom": "^19.0",
         "svelte": "^5.0",
         "tsup": "^8.3",
         "typescript": "^5.7",

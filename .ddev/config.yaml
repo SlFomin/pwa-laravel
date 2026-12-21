@@ -17,6 +17,7 @@ hooks:
         - composer: run build
         # Генерируем набор PWA-иконок в public/icons (нужны dynamic-манифесту).
         - exec: vendor/bin/testbench pwa:generate-icons --ansi
+omit_containers: [db]
 use_dns_when_possible: true
 composer_version: "2"
 web_environment: []
