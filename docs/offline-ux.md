@@ -68,7 +68,9 @@ laravelPwa({
 ```
 
 The `navigateFallback: '/'` option is set automatically when `inertia: true` is passed.
-Your root Inertia page will be cached and served when the network is unavailable.
+The plugin adds the fallback URL to the precache, so your root Inertia page is downloaded when
+the service worker installs and served when the network is unavailable. The fallback page must be
+publicly accessible — for apps behind a login, use a dedicated public route such as `/offline`.
 
 ---
 
