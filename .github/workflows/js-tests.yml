@@ -22,7 +22,7 @@ on:
   workflow_call:
 
 concurrency:
-  group: js-tests-${{ github.ref }}
+  group: js-tests-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
