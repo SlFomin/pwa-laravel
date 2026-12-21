@@ -1,22 +1,54 @@
 name: Release
 
+# Релиз запускается вручную (Actions → Release → Run workflow) с указанием версии.
+# Тег создаётся один раз — сразу на релизном коммите — и пушится атомарно вместе
+# с ним. Переносить уже опубликованный тег нельзя: Packagist считает версии
+# неизменяемыми и помечает перенесённый тег как «Upstream re-tag blocked».
 on:
-  push:
-    tags:
-      - 'v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Версия без префикса v, например 0.3.0'
+        required: true
+        type: string
 
 concurrency:
   group: release
   cancel-in-progress: false
 
 jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check branch, version format and tag
+        env:
+          VERSION: ${{ inputs.version }}
+          REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          if [ "${GITHUB_REF_NAME}" != "${DEFAULT_BRANCH}" ]; then
+            echo "::error::Релиз запускается только из ${DEFAULT_BRANCH}"
+            exit 1
+          fi
+          if ! echo "${VERSION}" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$'; then
+            echo "::error::Версия '${VERSION}' не в формате semver (без префикса v)"
+            exit 1
+          fi
+          if git ls-remote --exit-code --tags "${REPO_URL}" "refs/tags/v${VERSION}" > /dev/null; then
+            echo "::error::Тег v${VERSION} уже существует — опубликованные версии не переносятся"
+            exit 1
+          fi
+
   js-tests:
+    needs: validate
     uses: ./.github/workflows/js-tests.yml
 
   php-tests:
+    needs: validate
     uses: ./.github/workflows/run-tests.yml
 
   phpstan:
+    needs: validate
     uses: ./.github/workflows/phpstan.yml
 
   release:
@@ -25,11 +57,15 @@ jobs:
     permissions:
       contents: write    # для коммита, тега, release
       id-token: write    # для npm provenance
+    env:
+      VERSION: ${{ inputs.version }}
+      TAG: v${{ inputs.version }}
 
     steps:
-      - name: Checkout tag
+      - name: Checkout tested commit
         uses: actions/checkout@v6
         with:
+          ref: ${{ github.sha }}  # ровно тот коммит, который прошёл тесты
           fetch-depth: 0          # вся история для changelog
 
       - name: Setup Node
@@ -43,10 +79,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-      - name: Extract version
-        id: version
-        run: echo "value=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
-
       - name: Download dist from tests
         uses: actions/download-artifact@v6
         with:
@@ -54,37 +86,32 @@ jobs:
           path: dist
 
       - name: Update package.json and lock
-        run: npm version "${{ steps.version.outputs.value }}" --no-git-tag-version --allow-same-version
+        run: npm version "${VERSION}" --no-git-tag-version --allow-same-version
 
+      # Тега ещё нет, поэтому новые коммиты попадут в раздел с версией из package.json.
       - name: Generate CHANGELOG
         run: npx -y conventional-changelog-cli -p angular -i CHANGELOG.md -s -r 0
 
-      - name: Commit and move tag
+      - name: Commit, tag and push
         env:
           ACTOR: ${{ github.actor }}
           ACTOR_ID: ${{ github.actor_id }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
         run: |
           git add dist package.json package-lock.json CHANGELOG.md
-          if git diff --cached --quiet; then
-            echo "Nothing to update — tag already points to a clean state"
-          else
-            git commit -m "chore(release): ${GITHUB_REF_NAME}
-
-            Co-authored-by: ${ACTOR} <${ACTOR_ID}+${ACTOR}@users.noreply.github.com>"
-            git tag -f "${GITHUB_REF_NAME}"
-            git push origin "HEAD:${{ github.event.repository.default_branch }}"
-            git push origin --force "refs/tags/${GITHUB_REF_NAME}"
-          fi
+          git commit -m "chore(release): ${TAG}" -m "Co-authored-by: ${ACTOR} <${ACTOR_ID}+${ACTOR}@users.noreply.github.com>"
+          git tag "${TAG}"
+          # Атомарно: либо main и тег обновятся вместе, либо ничего.
+          # Если main ушёл вперёд после запуска, push отклонится как non-fast-forward.
+          git push --atomic origin "HEAD:refs/heads/${DEFAULT_BRANCH}" "refs/tags/${TAG}"
 
       - name: Publish to npm
-        working-directory: ./
         run: npm publish --access public --provenance
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
-      - name: Create or update GitHub Release
+      - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ github.ref_name }}
+          tag_name: ${{ env.TAG }}
           generate_release_notes: true
-          target_commitish: ${{ github.event.repository.default_branch }}
