@@ -60,6 +60,19 @@ export function laravelPwa(options: LaravelPwaOptions = {}): Plugin | Plugin[] {
               ? '/'
               : (vitePwaOptions.workbox?.navigateFallback ?? null);
 
+    // Fallback-страницу навигации отдаёт Laravel, в сборку Vite она не попадает.
+    // Workbox же требует, чтобы она была в precache: иначе воркер падает при
+    // запуске с ошибкой non-precached-url. Добавляем её в precache с ревизией
+    // на каждую сборку, чтобы после деплоя воркер забирал свежую страницу.
+    const userEntries = vitePwaOptions.workbox?.additionalManifestEntries ?? [];
+    const fallbackPrecached = userEntries.some(
+        (entry) => (typeof entry === 'string' ? entry : entry.url) === resolvedFallback,
+    );
+    const additionalManifestEntries =
+        resolvedFallback !== null && !fallbackPrecached
+            ? [...userEntries, { url: resolvedFallback, revision: Date.now().toString(36) }]
+            : userEntries;
+
     const merged: Partial<VitePWAOptions> = {
         ...LARAVEL_DEFAULTS,
         ...vitePwaOptions,
@@ -71,6 +84,7 @@ export function laravelPwa(options: LaravelPwaOptions = {}): Plugin | Plugin[] {
             modifyURLPrefix: { '': buildBase },
             ...vitePwaOptions.workbox,
             ...(resolvedFallback !== null ? { navigateFallback: resolvedFallback } : {}),
+            ...(additionalManifestEntries.length > 0 ? { additionalManifestEntries } : {}),
             ...(denylist.length > 0 ? { navigateFallbackDenylist: denylist } : {}),
         },
     };
