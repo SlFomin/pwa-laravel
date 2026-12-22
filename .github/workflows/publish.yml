@@ -26,7 +26,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write    # для GitHub Release
-      id-token: write    # для npm provenance
+      id-token: write    # для входа в npm через OIDC и provenance
     env:
       TAG: ${{ inputs.tag }}
 
@@ -73,9 +73,11 @@ jobs:
             exit 1
           fi
 
+      # Вход в npm — через Trusted Publishing (OIDC), без токена. В настройках
+      # пакета на npmjs.com должны быть указаны оба файла: publish.yml (ручной
+      # запуск) и release.yml, потому что npm проверяет вызывающий workflow.
       - name: Publish to npm
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           NAME: ${{ steps.pkg.outputs.name }}
           VERSION: ${{ steps.pkg.outputs.version }}
         run: |

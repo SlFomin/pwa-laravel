@@ -109,7 +109,6 @@ jobs:
     uses: ./.github/workflows/publish.yml
     with:
       tag: v${{ inputs.version }}
-    secrets: inherit
     permissions:
       contents: write
       id-token: write
