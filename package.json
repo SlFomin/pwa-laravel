@@ -1,6 +1,6 @@
 {
     "name": "@slfomin/pwa-laravel",
-    "version": "0.2.2",
+    "version": "0.2.6",
     "description": "Vite plugin and client helpers for slfomin/pwa-laravel",
     "keywords": [
         "laravel",
@@ -13,7 +13,7 @@
     "homepage": "https://github.com/slfomin/pwa-laravel#readme",
     "repository": {
         "type": "git",
-        "url": "https://github.com/slfomin/pwa-laravel.git"
+        "url": "git+https://github.com/SlFomin/pwa-laravel.git"
     },
     "bugs": {
         "url": "https://github.com/slfomin/pwa-laravel/issues"
