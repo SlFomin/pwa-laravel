@@ -44,6 +44,11 @@ function laravelPwa(options = {}) {
     ...vitePwaOptions.workbox?.navigateFallbackDenylist ?? []
   ];
   const resolvedFallback = navigateFallback !== void 0 ? navigateFallback : inertia ? "/" : vitePwaOptions.workbox?.navigateFallback ?? null;
+  const userEntries = vitePwaOptions.workbox?.additionalManifestEntries ?? [];
+  const fallbackPrecached = userEntries.some(
+    (entry) => (typeof entry === "string" ? entry : entry.url) === resolvedFallback
+  );
+  const additionalManifestEntries = resolvedFallback !== null && !fallbackPrecached ? [...userEntries, { url: resolvedFallback, revision: Date.now().toString(36) }] : userEntries;
   const merged = {
     ...LARAVEL_DEFAULTS,
     ...vitePwaOptions,
@@ -55,6 +60,7 @@ function laravelPwa(options = {}) {
       modifyURLPrefix: { "": buildBase },
       ...vitePwaOptions.workbox,
       ...resolvedFallback !== null ? { navigateFallback: resolvedFallback } : {},
+      ...additionalManifestEntries.length > 0 ? { additionalManifestEntries } : {},
       ...denylist.length > 0 ? { navigateFallbackDenylist: denylist } : {}
     }
   };

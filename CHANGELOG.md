@@ -1,3 +1,20 @@
+## [0.2.7](https://github.com/SlFomin/pwa-laravel/compare/v0.2.6...v0.2.7) (2026-12-22)
+
+
+### Bug Fixes
+
+* **sw:** Service worker отдаётся с корня с абсолютными ссылками после сборки ([fa590c8](https://github.com/SlFomin/pwa-laravel/commit/fa590c8a64b60e0e6dda18e34e6f3264da05ddb2))
+* **sw:** Исправлен сбой запуска service worker при включённом режиме Inertia ([6b965a7](https://github.com/SlFomin/pwa-laravel/commit/6b965a743396a927250af64a386538b75a13195e))
+* **sw:** Файл service worker читается из каталога сборки Vite ([2648d44](https://github.com/SlFomin/pwa-laravel/commit/2648d4471ee02cb4e80230221bfc5856c3cc5e1e))
+* **test:** Динамический манифест в тесте кэшируется в array-стор ([8536b91](https://github.com/SlFomin/pwa-laravel/commit/8536b91b4703921cb436b753e0993143114144bf))
+* **workbench:** Исправлен резолв алиасов импортов demo в IDE ([bd686c7](https://github.com/SlFomin/pwa-laravel/commit/bd686c7c7edfa363db2681b58fd590b2aef01234))
+
+
+### Features
+
+* **workbench:** Добавлен demo-стенд на Testbench с Inertia и Vue ([81d3851](https://github.com/SlFomin/pwa-laravel/commit/81d3851564d486d9e274f38a87cefb0f09ecfd55))
+* **workbench:** Манифест demo отдаётся динамически с набором иконок ([147e3e0](https://github.com/SlFomin/pwa-laravel/commit/147e3e00bf89dc2a693c3efe37072e789c7bb073))
+
 ## [0.2.6](https://github.com/SlFomin/pwa-laravel/compare/v0.2.5...v0.2.6) (2026-12-22)
 
 ## [0.2.5](https://github.com/SlFomin/pwa-laravel/compare/v0.2.4...v0.2.5) (2026-12-22)
