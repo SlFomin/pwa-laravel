@@ -13,7 +13,7 @@
     "homepage": "https://github.com/slfomin/pwa-laravel#readme",
     "repository": {
         "type": "git",
-        "url": "https://github.com/slfomin/pwa-laravel.git"
+        "url": "git+https://github.com/SlFomin/pwa-laravel.git"
     },
     "bugs": {
         "url": "https://github.com/slfomin/pwa-laravel/issues"
