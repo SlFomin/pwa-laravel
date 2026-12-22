@@ -1,6 +1,6 @@
 {
     "name": "@slfomin/pwa-laravel",
-    "version": "0.2.4",
+    "version": "0.2.5",
     "description": "Vite plugin and client helpers for slfomin/pwa-laravel",
     "keywords": [
         "laravel",
