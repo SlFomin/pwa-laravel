@@ -1,0 +1,92 @@
+name: Publish
+
+# Публикует в npm и на GitHub Releases версию из уже существующего тега.
+# Вызывается из Release после push релизного коммита и тега, а также вручную
+# (Actions → Publish → Run workflow), если публикация после релиза не прошла.
+# Тег здесь только читается: он не создаётся и не переносится.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Существующий тег, например v0.2.3'
+        required: true
+        type: string
+  workflow_call:
+    inputs:
+      tag:
+        required: true
+        type: string
+
+concurrency:
+  group: publish-${{ inputs.tag }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write    # для GitHub Release
+      id-token: write    # для npm provenance
+    env:
+      TAG: ${{ inputs.tag }}
+
+    steps:
+      - name: Checkout tag
+        uses: actions/checkout@v6
+        with:
+          ref: refs/tags/${{ inputs.tag }}
+
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          registry-url: 'https://registry.npmjs.org'
+          cache: npm
+
+      - name: Check tag, version and dist
+        id: pkg
+        run: |
+          NAME=$(node -p "require('./package.json').name")
+          VERSION=$(node -p "require('./package.json').version")
+          if [ "v${VERSION}" != "${TAG}" ]; then
+            echo "::error::Версия в package.json (${VERSION}) не совпадает с тегом ${TAG}"
+            exit 1
+          fi
+          if [ ! -f dist/index.js ]; then
+            echo "::error::В теге ${TAG} нет собранного dist/"
+            exit 1
+          fi
+          echo "name=${NAME}" >> "$GITHUB_OUTPUT"
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+
+      # npm запускает prepare (tsup) при публикации даже с --ignore-scripts,
+      # поэтому ставим зависимости и проверяем, что пересборка даёт ровно тот
+      # dist/, который прошёл тесты и лежит в релизном коммите.
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Check rebuilt dist matches tag
+        run: |
+          if ! git diff --quiet -- dist; then
+            git diff --stat -- dist
+            echo "::error::Пересобранный dist/ отличается от закоммиченного в ${TAG}"
+            exit 1
+          fi
+
+      - name: Publish to npm
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NAME: ${{ steps.pkg.outputs.name }}
+          VERSION: ${{ steps.pkg.outputs.version }}
+        run: |
+          if npm view "${NAME}@${VERSION}" version > /dev/null 2>&1; then
+            echo "${NAME}@${VERSION} уже опубликован в npm — пропускаю"
+          else
+            npm publish --access public --provenance
+          fi
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.tag }}
+          generate_release_notes: true

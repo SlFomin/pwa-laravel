@@ -55,8 +55,7 @@ jobs:
     needs: [js-tests, php-tests, phpstan]
     runs-on: ubuntu-latest
     permissions:
-      contents: write    # для коммита, тега, release
-      id-token: write    # для npm provenance
+      contents: write    # для релизного коммита и тега
     env:
       VERSION: ${{ inputs.version }}
       TAG: v${{ inputs.version }}
@@ -105,13 +104,12 @@ jobs:
           # Если main ушёл вперёд после запуска, push отклонится как non-fast-forward.
           git push --atomic origin "HEAD:refs/heads/${DEFAULT_BRANCH}" "refs/tags/${TAG}"
 
-      - name: Publish to npm
-        run: npm publish --access public --provenance
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-
-      - name: Create GitHub Release
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: ${{ env.TAG }}
-          generate_release_notes: true
+  publish:
+    needs: release
+    uses: ./.github/workflows/publish.yml
+    with:
+      tag: v${{ inputs.version }}
+    secrets: inherit
+    permissions:
+      contents: write
+      id-token: write
