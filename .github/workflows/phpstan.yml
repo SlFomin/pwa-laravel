@@ -9,7 +9,7 @@ on:
   workflow_call:
 
 concurrency:
-  group: phpstan-${{ github.ref }}
+  group: phpstan-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
