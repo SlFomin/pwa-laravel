@@ -409,7 +409,28 @@ composer test      # Pest (119 tests)
 composer analyse   # PHPStan level 8
 composer format    # Laravel Pint
 composer ci        # all three in sequence
+
+npm test           # JS companion (Vitest)
+npm run typecheck  # tsc --noEmit
 ```
+
+---
+
+## Local demo (workbench)
+
+A runnable demo app lives in `workbench/` (Testbench + Inertia/Vue). With DDEV:
+
+```bash
+ddev start                # boots the site + Vite dev server (HMR) for development
+ddev build-workbench      # production build: real sw.js + manifest, served as an installable PWA
+ddev restart              # back to the Vite dev server
+```
+
+- Dev mode serves HMR; the service worker is registered in `local` because the demo sets
+  `PWA_SW_DEV=true`.
+- `ddev build-workbench` runs `npm run build:workbench`, generates the icon set, and serves the
+  built assets so `/sw.js` and `/manifest.webmanifest` work as a real PWA (verify in DevTools →
+  Application, or Lighthouse).
 
 ---
 

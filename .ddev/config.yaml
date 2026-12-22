@@ -1,6 +1,6 @@
 name: pwa-laravel
-type: php
-docroot: ""
+type: laravel
+docroot: vendor/orchestra/testbench-core/laravel/public
 php_version: "8.4"
 webserver_type: nginx-fpm
 xdebug_enabled: false
@@ -9,6 +9,14 @@ additional_fqdns: []
 database:
     type: mariadb
     version: "11.8"
+hooks:
+    pre-composer:
+        - exec: mkdir -p workbench/storage/framework/{sessions,views,cache}
+    post-start:
+        - composer: install --no-progress --optimize-autoloader
+        - composer: run build
+        # Генерируем набор PWA-иконок в public/icons (нужны dynamic-манифесту).
+        - exec: vendor/bin/testbench pwa:generate-icons --ansi
 omit_containers: [db]
 use_dns_when_possible: true
 composer_version: "2"

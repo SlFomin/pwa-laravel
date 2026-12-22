@@ -30,7 +30,26 @@ describe('laravelPwa', () => {
         expect(opts.workbox.cleanupOutdatedCaches).toBe(true);
         expect(opts.workbox.clientsClaim).toBe(true);
         expect(opts.workbox.skipWaiting).toBe(false);
+        expect(opts.workbox.inlineWorkboxRuntime).toBe(true);
         expect(opts.devOptions.enabled).toBe(false);
+    });
+
+    it('по умолчанию делает precache-URL абсолютными от /build/', () => {
+        laravelPwa();
+        const opts = getOptions();
+        expect(opts.workbox.modifyURLPrefix).toEqual({ '': '/build/' });
+    });
+
+    it('опция base переопределяет префикс build-каталога (+ нормализует слеш)', () => {
+        laravelPwa({ base: '/assets' });
+        const opts = getOptions();
+        expect(opts.workbox.modifyURLPrefix).toEqual({ '': '/assets/' });
+    });
+
+    it('пользовательский workbox.modifyURLPrefix имеет приоритет', () => {
+        laravelPwa({ workbox: { modifyURLPrefix: { 'foo/': 'bar/' } } });
+        const opts = getOptions();
+        expect(opts.workbox.modifyURLPrefix).toEqual({ 'foo/': 'bar/' });
     });
 
     it('пользовательские опции перезаписывают дефолтные', () => {
@@ -62,6 +81,38 @@ describe('laravelPwa', () => {
         laravelPwa({ inertia: true, navigateFallback: null });
         const opts = getOptions();
         expect(opts.workbox.navigateFallback).toBeUndefined();
+    });
+
+    it('fallback-страница добавляется в precache с ревизией', () => {
+        laravelPwa({ inertia: true });
+        const opts = getOptions();
+        const entries = opts.workbox.additionalManifestEntries;
+        expect(entries).toHaveLength(1);
+        expect(entries[0].url).toBe('/');
+        expect(entries[0].revision).toEqual(expect.any(String));
+        expect(entries[0].revision).not.toBe('');
+    });
+
+    it('без fallback дополнительные записи precache не добавляются', () => {
+        laravelPwa({ inertia: true, navigateFallback: null });
+        const opts = getOptions();
+        expect(opts.workbox.additionalManifestEntries).toBeUndefined();
+    });
+
+    it('fallback-страница добавляется к пользовательским записям precache', () => {
+        laravelPwa({ inertia: true, workbox: { additionalManifestEntries: ['/robots.txt'] } });
+        const opts = getOptions();
+        expect(opts.workbox.additionalManifestEntries).toEqual([
+            '/robots.txt',
+            { url: '/', revision: expect.any(String) },
+        ]);
+    });
+
+    it('fallback-страница не дублируется, если пользователь уже добавил её в precache', () => {
+        const entry = { url: '/', revision: 'manual' };
+        laravelPwa({ inertia: true, workbox: { additionalManifestEntries: [entry] } });
+        const opts = getOptions();
+        expect(opts.workbox.additionalManifestEntries).toEqual([entry]);
     });
 
     it('в режиме inertia=true добавляет стандартные denylist-паттерны', () => {

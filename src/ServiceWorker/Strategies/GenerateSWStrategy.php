@@ -10,7 +10,12 @@ final class GenerateSWStrategy implements ServiceWorkerStrategy
 {
     public function path(): string
     {
-        return public_path(ltrim($this->url(), '/'));
+        // vite-plugin-pwa кладёт sw.js в build-каталог Vite (public/build),
+        // а не в корень public. Контроллер читает файл отсюда и отдаёт его
+        // по публичному маршруту url() (по умолчанию /sw.js).
+        $buildPath = config('pwa.vite.build_path', public_path('build'));
+
+        return rtrim((string) $buildPath, '/').'/'.basename($this->url());
     }
 
     public function url(): string

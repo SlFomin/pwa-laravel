@@ -62,8 +62,13 @@ it('allows ManifestResolved listener to mutate the manifest builder', function (
 // --- ServiceWorkerRequested ---
 
 it('dispatches ServiceWorkerRequested when SW route is served', function (): void {
-    config(['pwa.service_worker.url' => '/sw.js']);
-    $swPath = public_path('sw.js');
+    $buildDir = sys_get_temp_dir().'/pwa-sw-'.uniqid();
+    mkdir($buildDir, 0777, true);
+    config([
+        'pwa.service_worker.url' => '/sw.js',
+        'pwa.vite.build_path' => $buildDir,
+    ]);
+    $swPath = $buildDir.'/sw.js';
     file_put_contents($swPath, 'self.skipWaiting();');
 
     try {
@@ -76,11 +81,15 @@ it('dispatches ServiceWorkerRequested when SW route is served', function (): voi
         });
     } finally {
         @unlink($swPath);
+        @rmdir($buildDir);
     }
 });
 
 it('does not dispatch ServiceWorkerRequested when SW file is missing', function (): void {
-    config(['pwa.service_worker.url' => '/sw.js']);
+    config([
+        'pwa.service_worker.url' => '/sw.js',
+        'pwa.vite.build_path' => sys_get_temp_dir().'/pwa-sw-'.uniqid(),
+    ]);
 
     Event::fake([ServiceWorkerRequested::class]);
 

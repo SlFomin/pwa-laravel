@@ -43,6 +43,10 @@ export default defineConfig({
 `inertia: true` in the plugin options does two things:
 
 1. Sets `workbox.navigateFallback` to `'/'` so the SW returns the app shell for all navigation requests.
+   The fallback page is rendered by Laravel, not by Vite, so the plugin adds it to the precache
+   (`workbox.additionalManifestEntries`) with a new revision on every build — the SW downloads it on install.
+   The page must be reachable without authentication: if `/` redirects guests to a login page,
+   point `navigateFallback` to a public route instead (e.g. `navigateFallback: '/offline'`).
 2. Adds default deny-list entries so `/api/*`, `/sanctum/*`, `/livewire/*`, etc. are never handled by the SW navigation fallback.
 
 ---

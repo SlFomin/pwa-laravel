@@ -10,7 +10,11 @@ final class InjectManifestStrategy implements ServiceWorkerStrategy
 {
     public function path(): string
     {
-        return public_path(ltrim($this->url(), '/'));
+        // Итоговый sw.js (с впрыснутым precache-манифестом) vite-plugin-pwa
+        // кладёт в build-каталог Vite (public/build), а не в корень public.
+        $buildPath = config('pwa.vite.build_path', public_path('build'));
+
+        return rtrim((string) $buildPath, '/').'/'.basename($this->url());
     }
 
     public function url(): string

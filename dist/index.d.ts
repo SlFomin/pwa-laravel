@@ -1,6 +1,6 @@
 import { Plugin } from 'vite';
-import { L as LaravelPwaOptions, P as PwaRegisterOptions } from './types-CmVI4Ka9.js';
-export { a as PwaSharedProps } from './types-CmVI4Ka9.js';
+import { L as LaravelPwaOptions, P as PwaRegisterOptions } from './types-B8FwSkTt.js';
+export { a as PwaSharedProps } from './types-B8FwSkTt.js';
 import 'vite-plugin-pwa';
 
 declare function laravelPwa(options?: LaravelPwaOptions): Plugin | Plugin[];

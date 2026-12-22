@@ -1,0 +1,53 @@
+laravel: '@testbench'
+
+providers:
+  - SlFomin\PwaLaravel\PwaLaravelServiceProvider
+  - Workbench\App\Providers\WorkbenchServiceProvider
+
+migrations:
+  - workbench/database/migrations
+
+seeders:
+  - Workbench\Database\Seeders\DatabaseSeeder
+
+env:
+  APP_NAME: "PWA Laravel Workbench"
+  APP_URL: "https://pwa-laravel.ddev.site"
+  ASSET_URL: "https://pwa-laravel.ddev.site"
+  # Демо отдаёт манифест динамически (Laravel-контроллер из config + автоиконки),
+  # поэтому Vite его не генерирует — см. laravelPwa({ manifest: false }).
+  PWA_MANIFEST_DRIVER: "dynamic"
+  PWA_SHORT_NAME: "PWA WB"
+  PWA_DESCRIPTION: "Демо PWA пакета slfomin/pwa-laravel"
+  PWA_THEME_COLOR: "#4f46e5"
+  PWA_BG_COLOR: "#ffffff"
+  PWA_DISPLAY: "standalone"
+  # В demo манифест не кэшируем — чтобы правки config сразу были видны.
+  PWA_MANIFEST_CACHE: false
+  # Регистрировать service worker даже в local-окружении, чтобы PWA
+  # реально демонстрировался после прод-сборки (ddev build-workbench).
+  PWA_SW_DEV: true
+  # Demo не зависит от БД: кэш — файловый, очередь — синхронная,
+  # сессии — в куки (см. workbench/.env). Иначе dynamic-манифест падает
+  # на отсутствующей таблице `cache` (database-стор).
+  CACHE_STORE: "file"
+  QUEUE_CONNECTION: "sync"
+
+workbench:
+  start: '/'
+  install: true
+  health: false
+  discovers:
+    config: true
+    web: true
+    commands: true
+    views: true
+  build:
+    - asset-publish
+    - sync-skeleton
+  assets:
+    - laravel-assets
+    - pwa-assets
+  sync:
+    - from: workbench/resources
+      to: resources

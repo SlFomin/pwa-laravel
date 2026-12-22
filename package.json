@@ -50,7 +50,9 @@
         "dev": "tsup --watch",
         "test": "vitest run",
         "typecheck": "tsc --noEmit",
-        "prepare": "tsup"
+        "prepare": "tsup",
+        "workbench": "vite",
+        "build:workbench": "vite build"
     },
     "peerDependencies": {
         "@inertiajs/vite": "^3.0",
@@ -77,11 +79,14 @@
     "devDependencies": {
         "@inertiajs/react": "^3.2",
         "@inertiajs/svelte": "^3.0",
+        "@inertiajs/vite": "^3.3.0",
         "@inertiajs/vue3": "^2.0",
         "@testing-library/react": "^16.3.2",
         "@types/node": "^25.9",
         "@types/react": "^19.0",
+        "@vitejs/plugin-vue": "^6.0.7",
         "jsdom": "^29.1.1",
+        "laravel-vite-plugin": "^3.1.0",
         "react": "^19.0",
         "react-dom": "^19.0",
         "svelte": "^5.0",

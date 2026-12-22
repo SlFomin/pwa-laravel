@@ -1,4 +1,4 @@
-import { a as PwaSharedProps } from './types-CmVI4Ka9.js';
+import { a as PwaSharedProps } from './types-B8FwSkTt.js';
 import 'vite-plugin-pwa';
 
 interface UsePwaReturn {
